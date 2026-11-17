@@ -1,0 +1,138 @@
+{
+  "generator": "dcgan",
+  "ratio": "orig",
+  "config": "config_cgan.yaml",
+  "thresholds": {
+    "n_synthetic_per_class": 500,
+    "sample_seed": 2026,
+    "judge_ratio": "orig",
+    "a_good": 0.7,
+    "a_bad": 0.5,
+    "a_min_real_recall": 0.8,
+    "tstr_model": "resnet50",
+    "tstr_seeds": [
+      42,
+      43,
+      44
+    ],
+    "b_good_rel_recall": 0.8,
+    "b_bad_rel_recall": 0.5,
+    "cas_good_rel_f1": 0.8,
+    "cas_bad_rel_f1": 0.5,
+    "c_strong_acc": 0.9
+  },
+  "a": {
+    "n_judges": 20,
+    "per_class": {
+      "Abnormal_TB": {
+        "n_valid_judges": 20,
+        "synthetic_frac_pred_own": 0.9493,
+        "real_val_frac_pred_own": 0.9777777777777776,
+        "synthetic_frac_pred": {
+          "Normal": 0.0269,
+          "Abnormal_nonTB": 0.0238,
+          "Abnormal_TB": 0.9493
+        },
+        "status": "BAIK"
+      }
+    }
+  },
+  "c": {
+    "Abnormal_TB": {
+      "matched": {
+        "max_cv_acc": 0.9829931972789115,
+        "status": "KUAT",
+        "n_per_group": 441,
+        "per_features": [
+          {
+            "features": "citra 32x32",
+            "model": "logistic",
+            "n_per_group": 441,
+            "cv_acc": 0.9829931972789115,
+            "cv_auc": 0.9982980342552743
+          },
+          {
+            "features": "citra 16x16",
+            "model": "logistic",
+            "n_per_group": 441,
+            "cv_acc": 0.9569160997732427,
+            "cv_auc": 0.9870784292553
+          },
+          {
+            "features": "statistik intensitas global",
+            "model": "gboost",
+            "n_per_group": 441,
+            "cv_acc": 0.9319727891156463,
+            "cv_auc": 0.9787434248075647
+          },
+          {
+            "features": "tepi citra saja (tengah ditutup)",
+            "model": "gboost",
+            "n_per_group": 441,
+            "cv_acc": 0.927437641723356,
+            "cv_auc": 0.9794889989253448
+          }
+        ]
+      },
+      "raw": {
+        "max_cv_acc": 0.9829931972789115,
+        "status": "KUAT",
+        "n_per_group": 441,
+        "per_features": [
+          {
+            "features": "citra 32x32",
+            "model": "logistic",
+            "n_per_group": 441,
+            "cv_acc": 0.9829931972789115,
+            "cv_auc": 0.9983083180362092
+          },
+          {
+            "features": "citra 16x16",
+            "model": "logistic",
+            "n_per_group": 441,
+            "cv_acc": 0.9580498866213152,
+            "cv_auc": 0.9869910171173533
+          },
+          {
+            "features": "statistik intensitas global",
+            "model": "gboost",
+            "n_per_group": 441,
+            "cv_acc": 0.9297052154195011,
+            "cv_auc": 0.9799620528483504
+          },
+          {
+            "features": "tepi citra saja (tengah ditutup)",
+            "model": "gboost",
+            "n_per_group": 441,
+            "cv_acc": 0.9217687074829932,
+            "cv_auc": 0.9786354451077482
+          }
+        ]
+      }
+    }
+  },
+  "decision_tb": "TIDAK KONKLUSIF: (a) dan (b) tidak sejalan / di zona meragukan.",
+  "b": {
+    "model": "resnet50",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "replaced_classes": [
+      "Abnormal_TB"
+    ],
+    "key_metric": "tb_recall",
+    "relative": 0.33333333333333337,
+    "syn_macro_f1_mean": 0.8030848185561439,
+    "syn_tb_recall_mean": 0.3253968253968254,
+    "syn_tb_auc_mean": 0.9769867376775272,
+    "syn_macro_auc_mean": 0.9891889379047066,
+    "real_macro_f1_mean": 0.9855726332461207,
+    "real_tb_recall_mean": 0.9761904761904762,
+    "real_tb_auc_mean": 0.9997598162071846,
+    "real_macro_auc_mean": 0.9984518450628702,
+    "status": "BURUK"
+  },
+  "cas": null
+}

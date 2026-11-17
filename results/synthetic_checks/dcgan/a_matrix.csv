@@ -1,0 +1,3 @@
+group,cls,n_valid_judges,pred_Normal,pred_Abnormal_nonTB,pred_Abnormal_TB
+synthetic,Abnormal_TB,20,0.0269,0.0238,0.9493
+real_val,Abnormal_TB,20,0.01111111111111111,0.01111111111111111,0.9777777777777776

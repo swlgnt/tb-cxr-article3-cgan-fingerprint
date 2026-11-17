@@ -1,0 +1,327 @@
+{
+  "generator": "cgan_opt",
+  "ratio": "orig",
+  "config": "config_cgan.yaml",
+  "thresholds": {
+    "n_synthetic_per_class": 500,
+    "sample_seed": 2026,
+    "judge_ratio": "orig",
+    "a_good": 0.7,
+    "a_bad": 0.5,
+    "a_min_real_recall": 0.8,
+    "tstr_model": "resnet50",
+    "tstr_seeds": [
+      42,
+      43,
+      44
+    ],
+    "b_good_rel_recall": 0.8,
+    "b_bad_rel_recall": 0.5,
+    "cas_good_rel_f1": 0.8,
+    "cas_bad_rel_f1": 0.5,
+    "c_strong_acc": 0.9
+  },
+  "a": {
+    "n_judges": 20,
+    "per_class": {
+      "Normal": {
+        "n_valid_judges": 20,
+        "synthetic_frac_pred_own": 0.9978,
+        "real_val_frac_pred_own": 0.9938157894736841,
+        "synthetic_frac_pred": {
+          "Normal": 0.9978,
+          "Abnormal_nonTB": 0.0004,
+          "Abnormal_TB": 0.0018
+        },
+        "status": "BAIK"
+      },
+      "Abnormal_nonTB": {
+        "n_valid_judges": 20,
+        "synthetic_frac_pred_own": 0.9944000000000001,
+        "real_val_frac_pred_own": 0.9974999999999998,
+        "synthetic_frac_pred": {
+          "Normal": 0.0021,
+          "Abnormal_nonTB": 0.9944000000000001,
+          "Abnormal_TB": 0.0035000000000000005
+        },
+        "status": "BAIK"
+      },
+      "Abnormal_TB": {
+        "n_valid_judges": 20,
+        "synthetic_frac_pred_own": 0.9327,
+        "real_val_frac_pred_own": 0.9777777777777776,
+        "synthetic_frac_pred": {
+          "Normal": 0.013900000000000001,
+          "Abnormal_nonTB": 0.0534,
+          "Abnormal_TB": 0.9327
+        },
+        "status": "BAIK"
+      }
+    }
+  },
+  "c": {
+    "Abnormal_TB": {
+      "matched": {
+        "max_cv_acc": 0.9569160997732427,
+        "status": "KUAT",
+        "n_per_group": 441,
+        "per_features": [
+          {
+            "features": "citra 32x32",
+            "model": "logistic",
+            "n_per_group": 441,
+            "cv_acc": 0.9569160997732427,
+            "cv_auc": 0.9823941670394537
+          },
+          {
+            "features": "statistik intensitas global",
+            "model": "gboost",
+            "n_per_group": 441,
+            "cv_acc": 0.9149659863945578,
+            "cv_auc": 0.9697759678323332
+          },
+          {
+            "features": "tepi citra saja (tengah ditutup)",
+            "model": "gboost",
+            "n_per_group": 441,
+            "cv_acc": 0.8208616780045351,
+            "cv_auc": 0.9073019986528248
+          },
+          {
+            "features": "citra 16x16",
+            "model": "gboost",
+            "n_per_group": 441,
+            "cv_acc": 0.8197278911564626,
+            "cv_auc": 0.899568595389781
+          }
+        ]
+      },
+      "raw": {
+        "max_cv_acc": 0.95578231292517,
+        "status": "KUAT",
+        "n_per_group": 441,
+        "per_features": [
+          {
+            "features": "citra 32x32",
+            "model": "logistic",
+            "n_per_group": 441,
+            "cv_acc": 0.95578231292517,
+            "cv_auc": 0.9827129642484356
+          },
+          {
+            "features": "statistik intensitas global",
+            "model": "gboost",
+            "n_per_group": 441,
+            "cv_acc": 0.9126984126984127,
+            "cv_auc": 0.9714008052200471
+          },
+          {
+            "features": "tepi citra saja (tengah ditutup)",
+            "model": "gboost",
+            "n_per_group": 441,
+            "cv_acc": 0.8219954648526077,
+            "cv_auc": 0.9055486140034245
+          },
+          {
+            "features": "citra 16x16",
+            "model": "gboost",
+            "n_per_group": 441,
+            "cv_acc": 0.8197278911564626,
+            "cv_auc": 0.9026074526560435
+          }
+        ]
+      }
+    },
+    "Abnormal_nonTB": {
+      "matched": {
+        "max_cv_acc": 0.982,
+        "status": "KUAT",
+        "n_per_group": 500,
+        "per_features": [
+          {
+            "features": "citra 32x32",
+            "model": "logistic",
+            "n_per_group": 500,
+            "cv_acc": 0.982,
+            "cv_auc": 0.995276
+          },
+          {
+            "features": "statistik intensitas global",
+            "model": "gboost",
+            "n_per_group": 500,
+            "cv_acc": 0.861,
+            "cv_auc": 0.929932
+          },
+          {
+            "features": "citra 16x16",
+            "model": "logistic",
+            "n_per_group": 500,
+            "cv_acc": 0.855,
+            "cv_auc": 0.924876
+          },
+          {
+            "features": "tepi citra saja (tengah ditutup)",
+            "model": "gboost",
+            "n_per_group": 500,
+            "cv_acc": 0.803,
+            "cv_auc": 0.901944
+          }
+        ]
+      },
+      "raw": {
+        "max_cv_acc": 0.981,
+        "status": "KUAT",
+        "n_per_group": 500,
+        "per_features": [
+          {
+            "features": "citra 32x32",
+            "model": "logistic",
+            "n_per_group": 500,
+            "cv_acc": 0.981,
+            "cv_auc": 0.995256
+          },
+          {
+            "features": "statistik intensitas global",
+            "model": "gboost",
+            "n_per_group": 500,
+            "cv_acc": 0.863,
+            "cv_auc": 0.939572
+          },
+          {
+            "features": "citra 16x16",
+            "model": "logistic",
+            "n_per_group": 500,
+            "cv_acc": 0.853,
+            "cv_auc": 0.9248
+          },
+          {
+            "features": "tepi citra saja (tengah ditutup)",
+            "model": "gboost",
+            "n_per_group": 500,
+            "cv_acc": 0.802,
+            "cv_auc": 0.8985439999999999
+          }
+        ]
+      }
+    },
+    "Normal": {
+      "matched": {
+        "max_cv_acc": 0.984,
+        "status": "KUAT",
+        "n_per_group": 500,
+        "per_features": [
+          {
+            "features": "citra 32x32",
+            "model": "logistic",
+            "n_per_group": 500,
+            "cv_acc": 0.984,
+            "cv_auc": 0.9991479999999999
+          },
+          {
+            "features": "statistik intensitas global",
+            "model": "gboost",
+            "n_per_group": 500,
+            "cv_acc": 0.899,
+            "cv_auc": 0.960872
+          },
+          {
+            "features": "citra 16x16",
+            "model": "logistic",
+            "n_per_group": 500,
+            "cv_acc": 0.897,
+            "cv_auc": 0.954384
+          },
+          {
+            "features": "tepi citra saja (tengah ditutup)",
+            "model": "logistic",
+            "n_per_group": 500,
+            "cv_acc": 0.856,
+            "cv_auc": 0.915876
+          }
+        ]
+      },
+      "raw": {
+        "max_cv_acc": 0.986,
+        "status": "KUAT",
+        "n_per_group": 500,
+        "per_features": [
+          {
+            "features": "citra 32x32",
+            "model": "logistic",
+            "n_per_group": 500,
+            "cv_acc": 0.986,
+            "cv_auc": 0.99922
+          },
+          {
+            "features": "citra 16x16",
+            "model": "logistic",
+            "n_per_group": 500,
+            "cv_acc": 0.898,
+            "cv_auc": 0.955152
+          },
+          {
+            "features": "statistik intensitas global",
+            "model": "gboost",
+            "n_per_group": 500,
+            "cv_acc": 0.886,
+            "cv_auc": 0.9620680000000001
+          },
+          {
+            "features": "tepi citra saja (tengah ditutup)",
+            "model": "logistic",
+            "n_per_group": 500,
+            "cv_acc": 0.858,
+            "cv_auc": 0.916932
+          }
+        ]
+      }
+    }
+  },
+  "decision_tb": "TIDAK KONKLUSIF: (a) dan (b) tidak sejalan / di zona meragukan.",
+  "b": {
+    "model": "resnet50",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "replaced_classes": [
+      "Abnormal_TB"
+    ],
+    "key_metric": "tb_recall",
+    "relative": 0.4363143631436314,
+    "syn_macro_f1_mean": 0.8363851667197403,
+    "syn_tb_recall_mean": 0.4259259259259259,
+    "syn_tb_auc_mean": 0.9298750348092453,
+    "syn_macro_auc_mean": 0.9700612451515881,
+    "real_macro_f1_mean": 0.9855726332461207,
+    "real_tb_recall_mean": 0.9761904761904762,
+    "real_tb_auc_mean": 0.9997598162071846,
+    "real_macro_auc_mean": 0.9984518450628702,
+    "status": "BURUK"
+  },
+  "cas": {
+    "model": "resnet50",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "replaced_classes": [
+      "Normal",
+      "Abnormal_nonTB",
+      "Abnormal_TB"
+    ],
+    "key_metric": "macro_f1",
+    "relative": 0.8583471683064897,
+    "syn_macro_f1_mean": 0.8459634789071782,
+    "syn_tb_recall_mean": 0.7724867724867724,
+    "syn_tb_auc_mean": 0.9647669521024783,
+    "syn_macro_auc_mean": 0.9817960055382584,
+    "real_macro_f1_mean": 0.9855726332461207,
+    "real_tb_recall_mean": 0.9761904761904762,
+    "real_tb_auc_mean": 0.9997598162071846,
+    "real_macro_auc_mean": 0.9984518450628702,
+    "status": "BAIK"
+  }
+}

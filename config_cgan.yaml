@@ -1,0 +1,93 @@
+# =============================================================================
+#  ARTIKEL 3 - CGAN TEROPTIMASI, TAHAP 1
+#  Pelatihan generator CGAN (5 varian) pada TBX11K rasio asli, citra sintetis, laporan kualitas
+#  per kelas, dan pemeriksaan citra sintetis (a, b, cas, c).
+#
+#  Mewarisi config.yaml (artikel 1) dan HANYA menambah/mengganti bagian di bawah ini.
+#  config.yaml dan kode artikel 1-2 TIDAK diubah. Lihat PANDUAN_CGAN_TAHAP1.md.
+#
+#  ATURAN: bagian `cgan`, `cgan_generate`, dan `cgan_checks` DITETAPKAN SEBELUM pelatihan
+#  generator dimulai (lihat panduan bagian 3). Setelah itu jangan diubah; bila terpaksa, ganti
+#  paths.work_dir agar hasil lama dan baru tidak tercampur.
+# =============================================================================
+_base_: config.yaml
+
+paths:
+  work_dir: ./work_cgan               # folder hasil TERPISAH dari work/ dan work_ratio/
+
+# ---------------------------------------------------------------- sumber dari PC artikel 1-2
+cgan_study:
+  source_dir: ./transfer_artikel3/work_a1   # hasil 12_export_for_artikel3.py yang disalin dari PC artikel 1-2
+  ratio: orig                               # tahap 1: data latih = data latih artikel 1 (rasio asli)
+  dcgan_reference: gan                      # nama generator DCGAN artikel 1 (diimpor sebagai "dcgan")
+
+# ---------------------------------------------------------------- generator kondisional
+# Backbone (img_size 256, z_dim 128, channel, upsample nearest, DiffAugment, EMA, batch 32, 40.000 step,
+# evaluasi tiap 2.000 step, contoh tiap 1.000 step) DIWARISI dari bagian `gan` di config.yaml, sama
+# persis dengan DCGAN artikel 1. Di sini hanya yang khusus CGAN.
+cgan:
+  emb_dim: 32                         # dimensi embedding label yang dikonkatenasi dengan z (generator)
+  d_condition: projection             # projection (Miyato & Koyama 2018) | concat (label = kanal citra, Gbr. 4.3 proposal)
+  class_sampling: balanced            # balanced: tiap kelas sama sering di batch | natural: sesuai jumlah citra
+  n_eval_per_class: 500               # citra per kelas untuk FID/KID saat memilih checkpoint
+  select_metric: kid                  # rata-rata KID 3 kelas (vs citra latih kelas itu); KID tak bias untuk n kecil
+  max_frac_closer_p5: 0.10            # penjaga memorisasi PER KELAS (sama dengan desain rasio artikel 2)
+  seed: 2026
+  perc_weights: imagenet              # bobot VGG16 untuk perceptual loss (diunduh sekali, ±530 MB)
+
+  losses:                             # hiperparameter per jenis loss adversarial
+    bce:     {lr_g: 2.0e-4, lr_d: 2.0e-4, betas: [0.5, 0.999], n_critic: 1, d_norm: bn}       # = DCGAN artikel 1
+    wgan_gp: {lr_g: 1.0e-4, lr_d: 1.0e-4, betas: [0.0, 0.9], n_critic: 5, d_norm: ln, gp_lambda: 10.0}  # Gulrajani dkk. 2017
+
+  aux:                                # SSIM & perceptual loss (hanya varian yang memakainya)
+    weighting: adaptive               # adaptive (Esser dkk. 2021) | fixed
+    ssim_ratio: 0.2                   # adaptive: gradien SSIM = 20% gradien adversarial (lapisan terakhir G)
+    perc_ratio: 0.2
+    lambda_ssim: 1.0                  # dipakai hanya bila weighting: fixed
+    lambda_perc: 1.0
+    ssim_size: 64                     # resolusi SSIM loss (tata letak anatomi kasar)
+    perc_mode: gram                   # gram (style loss tanpa pasangan) | paired (feature reconstruction)
+    perc_layers: [relu1_2, relu2_2, relu3_3]
+    # v1.1 (29 Okt 2026), ditetapkan SEBELUM varian SSIM/perceptual dilatih: benchmark pada RTX 3050 8 GB
+    # menunjukkan memori puncak varian perceptual 9,1 GB (meluap ke RAM, ±5x lebih lambat).
+    perc_size: 128                    # resolusi masukan VGG16 (256 -> 128)
+    perc_amp: true                    # VGG16 dalam float16 (Gram & loss tetap float32)
+    adaptive_every: 10                # bobot adaptif dihitung ulang tiap 10 langkah generator
+
+  # Varian (ablasi). cgan = CGAN standar; cgan_opt = CGAN teroptimasi (W + SSIM + Perceptual).
+  variants:
+    cgan:           {loss: bce,     ssim: false, perc: false}
+    cgan_w:         {loss: wgan_gp, ssim: false, perc: false}
+    cgan_w_ssim:    {loss: wgan_gp, ssim: true,  perc: false}
+    cgan_w_perc:    {loss: wgan_gp, ssim: false, perc: true}
+    cgan_opt:       {loss: wgan_gp, ssim: true,  perc: true}
+    cgan_ssim_perc: {loss: bce,     ssim: true,  perc: true}    # opsional: "teroptimasi tanpa Wasserstein"
+  run_variants: [cgan, cgan_w, cgan_w_ssim, cgan_w_perc, cgan_opt]
+
+# ---------------------------------------------------------------- 15_generate_cgan.py
+cgan_generate:
+  n_per_class: 2660                   # = kelas terbesar data latih; cukup untuk dosis 100% (TB +2.219) dan uji cas
+  seed: 2027
+
+# ---------------------------------------------------------------- 16_quality_cgan.py
+cgan_quality:
+  n_fake_per_class: 2000              # citra sintetis per kelas untuk FID/KID/memorisasi (DCGAN artikel 1: 2.000)
+  prdc_k: 5
+
+# ---------------------------------------------------------------- 17_synthetic_checks_cgan.py
+# Ambang DITETAPKAN SEBELUM hasil dilihat. (a), (b), (c) identik dengan artikel 2 (09_synthetic_checks.py)
+# supaya DCGAN dan CGAN dinilai dengan aturan yang sama; (cas) dan (c-matched) adalah tambahan artikel 3.
+cgan_checks:
+  n_synthetic_per_class: 500          # sampel untuk uji (a) dan (c)
+  sample_seed: 2026
+  judge_ratio: orig                   # juri uji (a): 20 model baseline artikel 1 (4 arsitektur x 5 seed)
+  a_good: 0.70                        # >= 70% citra sintetis kelas y diprediksi kelas y -> BAIK
+  a_bad: 0.50                         # <  50% -> BURUK
+  a_min_real_recall: 0.80             # syarat sah juri: mengenali >= 80% citra validasi ASLI kelas itu
+  tstr_model: resnet50
+  tstr_seeds: [42, 43, 44]
+  b_good_rel_recall: 0.80             # (b) TB asli diganti TB sintetis: TB recall >= 0,80 x baseline -> BAIK
+  b_bad_rel_recall: 0.50
+  cas_good_rel_f1: 0.80               # (cas) SEMUA kelas sintetis: macro-F1 >= 0,80 x baseline -> BAIK
+  cas_bad_rel_f1: 0.50
+  c_strong_acc: 0.90                  # (c) asli vs sintetis dibedakan dengan akurasi >= 0,90 -> sidik jari KUAT

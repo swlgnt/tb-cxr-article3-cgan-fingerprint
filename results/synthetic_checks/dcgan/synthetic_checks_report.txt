@@ -1,0 +1,36 @@
+PEMERIKSAAN CITRA SINTETIS (artikel 3)  generator=dcgan  rasio=orig
+
+==============================================================================
+(a) 20 juri baseline artikel 1 memprediksi citra sintetis per kelas  [BAIK >= 0.70, BURUK < 0.50; juri sah bila mengenali >= 0.80 validasi asli]
+==============================================================================
+  Abnormal_TB      dikenali sebagai kelasnya: 0.949 (validasi asli 0.978; 20 juri sah)  -> BAIK
+                   diprediksi: Normal 0.027, Abnormal_nonTB 0.024, Abnormal_TB 0.949
+  Rincian: a_matrix.csv; visual: fig_a_<kelas>.png
+
+==============================================================================
+(b) TB asli diganti TB sintetis, uji pada data asli  [BAIK >= 0.80, BURUK < 0.50 x TB recall baseline]
+==============================================================================
+  resnet50, seed [42, 43, 44]
+  macro-F1 0.803 vs asli 0.986 | TB recall 0.325 vs 0.976 | TB AUC 0.977 vs 1.000
+  relatif (tb_recall): 0.33  -> BURUK
+
+==============================================================================
+(cas) SEMUA kelas diganti sintetis, uji pada data asli  [BAIK >= 0.80, BURUK < 0.50 x macro-F1 baseline]
+==============================================================================
+  (tidak dijalankan / tidak berlaku)
+
+==============================================================================
+(c) Sidik jari asli vs sintetis (5-fold CV)  [KUAT >= 0.90; tebakan = 0.50]
+    raw = asli dari cache (= artikel 2); matched = asli dirender 256 px seperti input GAN
+==============================================================================
+  Abnormal_TB      raw      maks 0.983 -> KUAT   (citra 0.98, citra 0.96, statistik 0.93, tepi 0.92)
+  Abnormal_TB      matched  maks 0.983 -> KUAT   (citra 0.98, citra 0.96, statistik 0.93, tepi 0.93)
+
+==============================================================================
+KEPUTUSAN untuk kelas TB (aturan artikel 2, disepakati sebelum hasil)
+==============================================================================
+  TIDAK KONKLUSIF: (a) dan (b) tidak sejalan / di zona meragukan.
+  [!] Sidik jari KUAT bahkan setelah jalur pemrosesan disamakan (matched): generator meninggalkan ciri
+      teknis; model bisa belajar 'sintetis = kelas tertentu'. Tulis sebagai keterbatasan.
+  Catatan: juri (a) bisa saja memakai shortcut (lihat 08_leakage_diagnostics.py); (a) adalah indikator,
+  bukan bukti klinis, dan tidak menggantikan penilaian radiolog (Visual Turing test, tahap berikutnya).

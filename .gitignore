@@ -1,0 +1,15 @@
+# rilis publik: data, bobot model, citra sintetis dan prediksi per citra tidak pernah masuk repositori
+data/
+work*/
+transfer_artikel3/
+_quick_test*/
+*.pt
+*.pth
+*.npy
+*_predictions.csv
+predictions/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+desktop.ini

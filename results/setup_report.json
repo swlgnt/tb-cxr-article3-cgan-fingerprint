@@ -1,0 +1,60 @@
+{
+  "source_dir": "<local>",
+  "work_dir": "<local>",
+  "source_meta": {
+    "created": "2026-10-29 11:53:35",
+    "source_work_dir": "<local>",
+    "source_data_root": "<local>",
+    "source_cache_dir": "<local>",
+    "source_platform": "Windows-11-10.0.26200-SP0",
+    "config_file": "<local>",
+    "gan_name": "gan",
+    "reference_strategy": "baseline",
+    "cache_included": true,
+    "n_files": 11271,
+    "total_bytes": 2206283312,
+    "git_commit": null,
+    "git_branch": null,
+    "git_tag": null,
+    "git_dirty": null,
+    "git_dirty_files": []
+  },
+  "config_diffs": [],
+  "index": {
+    "n_index": 8230,
+    "n_raw_found": 8230,
+    "data_root": "<local>",
+    "cache_copied": 8230,
+    "cache_regenerated": 0,
+    "regen_identical_md5": 0,
+    "regen_different_md5": 0
+  },
+  "split_verification": {
+    "train_full.csv": {
+      "n": 5761,
+      "identical": true
+    },
+    "val.csv": {
+      "n": 823,
+      "identical": true
+    },
+    "test.csv": {
+      "n": 1646,
+      "identical": true
+    },
+    "train_fix_minority_rorig.csv": {
+      "n": 5761,
+      "identical": true
+    }
+  },
+  "runs": {
+    "n_runs": 180,
+    "n_best_pt": 20
+  },
+  "dcgan": {
+    "gan": 47,
+    "synthetic": 2225,
+    "trained_on_same_tb_set": true,
+    "n_synthetic": 2219
+  }
+}

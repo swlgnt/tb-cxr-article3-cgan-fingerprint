@@ -1,0 +1,70 @@
+RINGKASAN TAHAP 1 ARTIKEL 3 (CGAN)
+generator: dcgan, cgan, cgan_w, cgan_w_ssim, cgan_w_perc, cgan_opt
+
+== Normal ==
+  generator        FIDval   (ref)   KIDval      P      R      D      C  dekat-p5  divSSIM  (asli)
+  cgan               77.3    17.0   0.0792  0.884  0.000  1.153  0.216     10.2%    0.804   0.352
+  cgan_w             53.9    17.0   0.0538  0.757  0.061  0.689  0.344      1.3%    0.415   0.352
+  cgan_w_ssim        62.2    17.0   0.0689  0.655  0.033  0.479  0.286      0.8%    0.442   0.352
+  cgan_w_perc        48.0    17.0   0.0385  0.740  0.049  0.702  0.347      0.7%    0.438   0.352
+  cgan_opt           43.8    17.0   0.0372  0.732  0.144  0.683  0.497      2.5%    0.451   0.352
+  acuan validasi asli: P 0.797 R 0.834 D 1.016 C 0.486 (ukuran sampel berbeda; lihat panduan)
+  (a) cgan          dikenali 1.000 -> BAIK | sidik jari raw 1.00 matched 1.00
+  (a) cgan_w        dikenali 0.998 -> BAIK | sidik jari raw 0.98 matched 0.98
+  (a) cgan_w_ssim   dikenali 0.996 -> BAIK | sidik jari raw 0.99 matched 0.99
+  (a) cgan_w_perc   dikenali 0.991 -> BAIK | sidik jari raw 0.99 matched 0.99
+  (a) cgan_opt      dikenali 0.998 -> BAIK | sidik jari raw 0.99 matched 0.98
+
+== Abnormal_nonTB ==
+  generator        FIDval   (ref)   KIDval      P      R      D      C  dekat-p5  divSSIM  (asli)
+  cgan               84.7    27.6   0.0655  0.783  0.001  0.738  0.366      4.7%    0.590   0.419
+  cgan_w             60.3    27.6   0.0347  0.659  0.158  0.559  0.496      2.9%    0.463   0.419
+  cgan_w_ssim        67.6    27.6   0.0461  0.607  0.114  0.400  0.366      1.6%    0.490   0.419
+  cgan_w_perc        60.6    27.6   0.0374  0.734  0.079  0.633  0.414      0.8%    0.482   0.419
+  cgan_opt           50.2    27.6   0.0270  0.731  0.202  0.723  0.602      2.5%    0.485   0.419
+  acuan validasi asli: P 0.829 R 0.846 D 1.015 C 0.478 (ukuran sampel berbeda; lihat panduan)
+  (a) cgan          dikenali 0.979 -> BAIK | sidik jari raw 1.00 matched 1.00
+  (a) cgan_w        dikenali 0.964 -> BAIK | sidik jari raw 0.97 matched 0.97
+  (a) cgan_w_ssim   dikenali 0.991 -> BAIK | sidik jari raw 0.99 matched 0.99
+  (a) cgan_w_perc   dikenali 0.991 -> BAIK | sidik jari raw 0.99 matched 0.99
+  (a) cgan_opt      dikenali 0.994 -> BAIK | sidik jari raw 0.98 matched 0.98
+
+== Abnormal_TB ==
+  generator        FIDval   (ref)   KIDval      P      R      D      C  dekat-p5  divSSIM  (asli)
+  dcgan              77.3    65.6   0.0236  0.832  0.220  0.845  0.760      3.1%    0.391   0.308
+  cgan               84.7    65.6   0.0353  0.875  0.016  1.505  0.712      8.8%    0.472   0.308
+  cgan_w             79.7    65.6   0.0265  0.794  0.342  0.875  0.737      1.7%    0.365   0.308
+  cgan_w_ssim        94.6    65.6   0.0493  0.685  0.252  0.541  0.503      0.6%    0.368   0.308
+  cgan_w_perc        82.6    65.6   0.0307  0.830  0.243  0.748  0.580      0.5%    0.382   0.308
+  cgan_opt           79.1    65.6   0.0255  0.751  0.458  0.618  0.687      1.4%    0.385   0.308
+  acuan validasi asli: P 0.889 R 0.864 D 0.895 C 0.465 (ukuran sampel berbeda; lihat panduan)
+  (a) dcgan         dikenali 0.949 -> BAIK | sidik jari raw 0.98 matched 0.98
+  (a) cgan          dikenali 0.893 -> BAIK | sidik jari raw 0.99 matched 0.99
+  (a) cgan_w        dikenali 0.979 -> BAIK | sidik jari raw 0.95 matched 0.95
+  (a) cgan_w_ssim   dikenali 0.984 -> BAIK | sidik jari raw 0.97 matched 0.97
+  (a) cgan_w_perc   dikenali 0.978 -> BAIK | sidik jari raw 0.98 matched 0.98
+  (a) cgan_opt      dikenali 0.933 -> BAIK | sidik jari raw 0.96 matched 0.96
+
+== (b) TB diganti sintetis ==
+  dcgan           relatif 0.33 -> BURUK | macro-F1 0.803 (asli 0.986) | TB recall 0.325 (asli 0.976)
+  cgan            relatif 0.11 -> BURUK | macro-F1 0.698 (asli 0.986) | TB recall 0.108 (asli 0.976)
+  cgan_w          relatif 0.54 -> MERAGUKAN | macro-F1 0.869 (asli 0.986) | TB recall 0.532 (asli 0.976)
+  cgan_w_ssim     relatif 0.36 -> BURUK | macro-F1 0.795 (asli 0.986) | TB recall 0.349 (asli 0.976)
+  cgan_w_perc     relatif 0.40 -> BURUK | macro-F1 0.830 (asli 0.986) | TB recall 0.386 (asli 0.976)
+  cgan_opt        relatif 0.44 -> BURUK | macro-F1 0.836 (asli 0.986) | TB recall 0.426 (asli 0.976)
+
+== (cas) semua kelas diganti sintetis ==
+  cgan            relatif 0.51 -> MERAGUKAN | macro-F1 0.501 (asli 0.986) | TB recall 0.944 (asli 0.976)
+  cgan_w          relatif 0.91 -> BAIK | macro-F1 0.892 (asli 0.986) | TB recall 0.886 (asli 0.976)
+  cgan_w_ssim     relatif 0.88 -> BAIK | macro-F1 0.864 (asli 0.986) | TB recall 0.754 (asli 0.976)
+  cgan_w_perc     relatif 0.88 -> BAIK | macro-F1 0.869 (asli 0.986) | TB recall 0.783 (asli 0.976)
+  cgan_opt        relatif 0.86 -> BAIK | macro-F1 0.846 (asli 0.986) | TB recall 0.772 (asli 0.976)
+
+== pelatihan generator ==
+  generator  best_step  best_kid_mean  best_fid_mean  best_fid  best_kid  n_evals  n_evals_passing_guard guard_failed  train_minutes  G_params_M  D_params_M  w_ssim_median  w_perc_median git_commit
+      dcgan      34000            NaN            NaN 41.512167  0.019147      NaN                    NaN         None         9828.4    7.353569   11.186241            NaN            NaN       None
+       cgan      16000       0.057493      70.065546       NaN       NaN     20.0                   19.0        False         1421.2    7.615809   11.187777            NaN            NaN       None
+     cgan_w      38000       0.034646      48.745207       NaN       NaN     20.0                   20.0        False         3870.6    7.615809   11.187777            NaN            NaN       None
+cgan_w_ssim      40000       0.051170      58.655268       NaN       NaN     20.0                   20.0        False         3890.7    7.615809   11.187777       16.47085            NaN       None
+cgan_w_perc      40000       0.032165      48.217151       NaN       NaN     20.0                   20.0        False         2494.5    7.615809   11.187777            NaN      76.689465       None
+   cgan_opt      40000       0.029647      44.040874       NaN       NaN     20.0                   20.0        False         5631.1    7.615809   11.187777       28.78628     168.179695       None
