@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.1 (2026-12-01)
+
+- Title in README and `CITATION.cff` updated to the revised manuscript title.
+- GPU memory corrected to 6 GB (RTX 3050); earlier tagged releases stated 8 GB.
+- No change to code, results or figures.
+
 ## 1.2.0 (2026-12-01)
 
 - Added analyses from the manuscript revision: TB sensitivity at 95% and 99% specificity with thresholds set on the
@@ -9,8 +15,8 @@
   `results/fingerprint_features*/`; `run_revisi5_artikel3.bat` runs them.
 - Fig. 4 updated (`22e_figure4_v4.py`): seed medians in panel (b), as in Table 4; dashed lines for the
   pre-specified thresholds (0.80 and 0.50 times the baseline) in panels (a) and (c). Caption updated.
-- README: new title (manuscript revision 6); software versions now state that the baseline and judge classifiers
-  of the previous study were trained with PyTorch 2.14.1; GPU memory corrected to 6 GB (was 8 GB).
+- README: software versions now state that the baseline and judge classifiers of the previous study were trained
+  with PyTorch 2.14.1.
 
 ## 1.1.0 (2026-12-01)
 

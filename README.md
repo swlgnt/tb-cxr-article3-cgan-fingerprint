@@ -2,7 +2,7 @@
 
 Code, data splits, per-generator results and manuscript figures for the study of the same title
 (Swalaganata, Astuti & Hendradi; manuscript in preparation for journal submission).
-Version 1.2.0 (2026-12-01); see `CHANGELOG.md`.
+Version 1.2.1 (2026-12-01); see `CHANGELOG.md`.
 
 The study trains five class-conditional GAN variants on one DCGAN backbone for three-class chest radiograph
 synthesis (Normal, non-TB abnormal, TB) on TBX11K, adding one loss term at a time (Wasserstein loss with
