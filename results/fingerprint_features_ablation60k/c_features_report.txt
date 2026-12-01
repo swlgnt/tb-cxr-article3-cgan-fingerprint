@@ -1,0 +1,48 @@
+================================================================================================
+UJI (c) PER JENIS CIRI: akurasi CV terbaik (model terbaik dari logistic/gboost)
+================================================================================================
+
+-- versi raw --
+feature_set                  16 x 16 thumbnail  32 x 32 thumbnail  border only  intensity statistics           best_set
+generator    cls                                                                                                       
+cgan_opt_60k Abnormal_TB                 0.825              0.934        0.836                 0.874  32 x 32 thumbnail
+             Abnormal_nonTB              0.848              0.974        0.777                 0.852  32 x 32 thumbnail
+             Normal                      0.885              0.984        0.795                 0.860  32 x 32 thumbnail
+cgan_w       Abnormal_TB                 0.836              0.948        0.773                 0.920  32 x 32 thumbnail
+             Abnormal_nonTB              0.878              0.973        0.780                 0.858  32 x 32 thumbnail
+             Normal                      0.901              0.992        0.831                 0.931  32 x 32 thumbnail
+dcgan        Abnormal_TB                 0.958              0.983        0.922                 0.930  32 x 32 thumbnail
+
+   jenis ciri terbaik (jumlah generator x kelas): {'32 x 32 thumbnail': 7}
+
+   rentang akurasi per jenis ciri (semua generator x kelas):
+                        min  median    max
+feature_set                               
+16 x 16 thumbnail     0.825   0.878  0.958
+32 x 32 thumbnail     0.934   0.974  0.992
+border only           0.773   0.795  0.922
+intensity statistics  0.852   0.874  0.931
+
+-- versi matched --
+feature_set                  16 x 16 thumbnail  32 x 32 thumbnail  border only  intensity statistics           best_set
+generator    cls                                                                                                       
+cgan_opt_60k Abnormal_TB                 0.822              0.935        0.837                 0.893  32 x 32 thumbnail
+             Abnormal_nonTB              0.850              0.974        0.774                 0.835  32 x 32 thumbnail
+             Normal                      0.883              0.983        0.789                 0.850  32 x 32 thumbnail
+cgan_w       Abnormal_TB                 0.833              0.949        0.786                 0.898  32 x 32 thumbnail
+             Abnormal_nonTB              0.877              0.973        0.785                 0.833  32 x 32 thumbnail
+             Normal                      0.901              0.992        0.823                 0.879  32 x 32 thumbnail
+dcgan        Abnormal_TB                 0.957              0.983        0.927                 0.932  32 x 32 thumbnail
+
+   jenis ciri terbaik (jumlah generator x kelas): {'32 x 32 thumbnail': 7}
+
+   rentang akurasi per jenis ciri (semua generator x kelas):
+                        min  median    max
+feature_set                               
+16 x 16 thumbnail     0.822   0.877  0.957
+32 x 32 thumbnail     0.935   0.974  0.992
+border only           0.774   0.789  0.927
+intensity statistics  0.833   0.879  0.932
+
+c_fingerprint.csv tidak ada:
+  (tidak ada)

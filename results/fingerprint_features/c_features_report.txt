@@ -1,0 +1,72 @@
+================================================================================================
+UJI (c) PER JENIS CIRI: akurasi CV terbaik (model terbaik dari logistic/gboost)
+================================================================================================
+
+-- versi raw --
+feature_set                  16 x 16 thumbnail  32 x 32 thumbnail  border only  intensity statistics           best_set
+generator    cls                                                                                                       
+cgan         Abnormal_TB                 0.990              0.993        0.983                 0.968  32 x 32 thumbnail
+             Abnormal_nonTB              0.987              0.999        0.981                 0.957  32 x 32 thumbnail
+             Normal                      0.997              1.000        0.996                 0.987  32 x 32 thumbnail
+cgan_opt     Abnormal_TB                 0.820              0.956        0.822                 0.913  32 x 32 thumbnail
+             Abnormal_nonTB              0.853              0.981        0.802                 0.863  32 x 32 thumbnail
+             Normal                      0.898              0.986        0.858                 0.886  32 x 32 thumbnail
+cgan_opt_60k Abnormal_TB                 0.825              0.934        0.836                 0.874  32 x 32 thumbnail
+             Abnormal_nonTB              0.848              0.974        0.777                 0.852  32 x 32 thumbnail
+             Normal                      0.885              0.984        0.795                 0.860  32 x 32 thumbnail
+cgan_w       Abnormal_TB                 0.839              0.949        0.814                 0.862  32 x 32 thumbnail
+             Abnormal_nonTB              0.905              0.971        0.821                 0.815  32 x 32 thumbnail
+             Normal                      0.895              0.978        0.824                 0.893  32 x 32 thumbnail
+cgan_w_perc  Abnormal_TB                 0.929              0.975        0.904                 0.926  32 x 32 thumbnail
+             Abnormal_nonTB              0.939              0.991        0.895                 0.913  32 x 32 thumbnail
+             Normal                      0.973              0.994        0.927                 0.969  32 x 32 thumbnail
+cgan_w_ssim  Abnormal_TB                 0.862              0.967        0.821                 0.933  32 x 32 thumbnail
+             Abnormal_nonTB              0.915              0.992        0.841                 0.865  32 x 32 thumbnail
+             Normal                      0.932              0.989        0.899                 0.949  32 x 32 thumbnail
+dcgan        Abnormal_TB                 0.958              0.983        0.922                 0.930  32 x 32 thumbnail
+
+   jenis ciri terbaik (jumlah generator x kelas): {'32 x 32 thumbnail': 19}
+
+   rentang akurasi per jenis ciri (semua generator x kelas):
+                        min  median    max
+feature_set                               
+16 x 16 thumbnail     0.820   0.905  0.997
+32 x 32 thumbnail     0.934   0.983  1.000
+border only           0.777   0.841  0.996
+intensity statistics  0.815   0.913  0.987
+
+-- versi matched --
+feature_set                  16 x 16 thumbnail  32 x 32 thumbnail  border only  intensity statistics           best_set
+generator    cls                                                                                                       
+cgan         Abnormal_TB                 0.986              0.993        0.983                 0.966  32 x 32 thumbnail
+             Abnormal_nonTB              0.987              0.999        0.977                 0.962  32 x 32 thumbnail
+             Normal                      0.997              1.000        0.997                 0.989  32 x 32 thumbnail
+cgan_opt     Abnormal_TB                 0.820              0.957        0.821                 0.915  32 x 32 thumbnail
+             Abnormal_nonTB              0.855              0.982        0.803                 0.861  32 x 32 thumbnail
+             Normal                      0.897              0.984        0.856                 0.899  32 x 32 thumbnail
+cgan_opt_60k Abnormal_TB                 0.822              0.935        0.837                 0.893  32 x 32 thumbnail
+             Abnormal_nonTB              0.850              0.974        0.774                 0.835  32 x 32 thumbnail
+             Normal                      0.883              0.983        0.789                 0.850  32 x 32 thumbnail
+cgan_w       Abnormal_TB                 0.839              0.950        0.814                 0.876  32 x 32 thumbnail
+             Abnormal_nonTB              0.907              0.971        0.821                 0.836  32 x 32 thumbnail
+             Normal                      0.897              0.977        0.822                 0.902  32 x 32 thumbnail
+cgan_w_perc  Abnormal_TB                 0.935              0.980        0.901                 0.930  32 x 32 thumbnail
+             Abnormal_nonTB              0.938              0.991        0.893                 0.898  32 x 32 thumbnail
+             Normal                      0.973              0.994        0.931                 0.966  32 x 32 thumbnail
+cgan_w_ssim  Abnormal_TB                 0.866              0.967        0.829                 0.917  32 x 32 thumbnail
+             Abnormal_nonTB              0.917              0.991        0.845                 0.842  32 x 32 thumbnail
+             Normal                      0.930              0.988        0.893                 0.932  32 x 32 thumbnail
+dcgan        Abnormal_TB                 0.957              0.983        0.927                 0.932  32 x 32 thumbnail
+
+   jenis ciri terbaik (jumlah generator x kelas): {'32 x 32 thumbnail': 19}
+
+   rentang akurasi per jenis ciri (semua generator x kelas):
+                        min  median    max
+feature_set                               
+16 x 16 thumbnail     0.820   0.907  0.997
+32 x 32 thumbnail     0.935   0.983  1.000
+border only           0.774   0.845  0.997
+intensity statistics  0.835   0.902  0.989
+
+c_fingerprint.csv tidak ada:
+  (tidak ada)

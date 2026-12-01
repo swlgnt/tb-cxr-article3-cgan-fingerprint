@@ -1,0 +1,193 @@
+probe_generator,seed,source,cls,n,n_pred_TB,frac_pred_TB
+cGAN+W,42,cGAN,Normal,500,11,0.022
+cGAN+W,42,cGAN,Abnormal_nonTB,500,233,0.466
+cGAN+W,42,cGAN+W,Normal,500,361,0.722
+cGAN+W,42,cGAN+W,Abnormal_nonTB,500,483,0.966
+cGAN+W,42,cGAN+W+SSIM,Normal,500,377,0.754
+cGAN+W,42,cGAN+W+SSIM,Abnormal_nonTB,500,421,0.842
+cGAN+W,42,cGAN+W+Perc,Normal,500,192,0.384
+cGAN+W,42,cGAN+W+Perc,Abnormal_nonTB,500,260,0.52
+cGAN+W,42,cGAN-opt,Normal,500,183,0.366
+cGAN+W,42,cGAN-opt,Abnormal_nonTB,500,262,0.524
+cGAN+W,42,cGAN-opt (60k),Normal,500,68,0.136
+cGAN+W,42,cGAN-opt (60k),Abnormal_nonTB,500,293,0.586
+cGAN+W,42,cGAN+W (60k),Normal,500,264,0.528
+cGAN+W,42,cGAN+W (60k),Abnormal_nonTB,500,312,0.624
+cGAN+W,42,real test,Normal,760,0,0.0
+cGAN+W,42,real test,Abnormal_nonTB,760,3,0.003947368421052632
+cGAN+W,43,cGAN,Normal,500,0,0.0
+cGAN+W,43,cGAN,Abnormal_nonTB,500,475,0.95
+cGAN+W,43,cGAN+W,Normal,500,293,0.586
+cGAN+W,43,cGAN+W,Abnormal_nonTB,500,500,1.0
+cGAN+W,43,cGAN+W+SSIM,Normal,500,193,0.386
+cGAN+W,43,cGAN+W+SSIM,Abnormal_nonTB,500,500,1.0
+cGAN+W,43,cGAN+W+Perc,Normal,500,69,0.138
+cGAN+W,43,cGAN+W+Perc,Abnormal_nonTB,500,482,0.964
+cGAN+W,43,cGAN-opt,Normal,500,112,0.224
+cGAN+W,43,cGAN-opt,Abnormal_nonTB,500,491,0.982
+cGAN+W,43,cGAN-opt (60k),Normal,500,63,0.126
+cGAN+W,43,cGAN-opt (60k),Abnormal_nonTB,500,495,0.99
+cGAN+W,43,cGAN+W (60k),Normal,500,110,0.22
+cGAN+W,43,cGAN+W (60k),Abnormal_nonTB,500,496,0.992
+cGAN+W,43,real test,Normal,760,0,0.0
+cGAN+W,43,real test,Abnormal_nonTB,760,94,0.12368421052631579
+cGAN+W,44,cGAN,Normal,500,0,0.0
+cGAN+W,44,cGAN,Abnormal_nonTB,500,302,0.604
+cGAN+W,44,cGAN+W,Normal,500,38,0.076
+cGAN+W,44,cGAN+W,Abnormal_nonTB,500,498,0.996
+cGAN+W,44,cGAN+W+SSIM,Normal,500,21,0.042
+cGAN+W,44,cGAN+W+SSIM,Abnormal_nonTB,500,492,0.984
+cGAN+W,44,cGAN+W+Perc,Normal,500,13,0.026
+cGAN+W,44,cGAN+W+Perc,Abnormal_nonTB,500,381,0.762
+cGAN+W,44,cGAN-opt,Normal,500,14,0.028
+cGAN+W,44,cGAN-opt,Abnormal_nonTB,500,367,0.734
+cGAN+W,44,cGAN-opt (60k),Normal,500,3,0.006
+cGAN+W,44,cGAN-opt (60k),Abnormal_nonTB,500,350,0.7
+cGAN+W,44,cGAN+W (60k),Normal,500,13,0.026
+cGAN+W,44,cGAN+W (60k),Abnormal_nonTB,500,418,0.836
+cGAN+W,44,real test,Normal,760,0,0.0
+cGAN+W,44,real test,Abnormal_nonTB,760,14,0.018421052631578946
+cGAN-opt,42,cGAN,Normal,500,0,0.0
+cGAN-opt,42,cGAN,Abnormal_nonTB,500,219,0.438
+cGAN-opt,42,cGAN+W,Normal,500,60,0.12
+cGAN-opt,42,cGAN+W,Abnormal_nonTB,500,390,0.78
+cGAN-opt,42,cGAN+W+SSIM,Normal,500,359,0.718
+cGAN-opt,42,cGAN+W+SSIM,Abnormal_nonTB,500,482,0.964
+cGAN-opt,42,cGAN+W+Perc,Normal,500,231,0.462
+cGAN-opt,42,cGAN+W+Perc,Abnormal_nonTB,500,441,0.882
+cGAN-opt,42,cGAN-opt,Normal,500,386,0.772
+cGAN-opt,42,cGAN-opt,Abnormal_nonTB,500,483,0.966
+cGAN-opt,42,cGAN-opt (60k),Normal,500,153,0.306
+cGAN-opt,42,cGAN-opt (60k),Abnormal_nonTB,500,478,0.956
+cGAN-opt,42,cGAN+W (60k),Normal,500,241,0.482
+cGAN-opt,42,cGAN+W (60k),Abnormal_nonTB,500,421,0.842
+cGAN-opt,42,real test,Normal,760,0,0.0
+cGAN-opt,42,real test,Abnormal_nonTB,760,29,0.038157894736842106
+cGAN-opt,43,cGAN,Normal,500,0,0.0
+cGAN-opt,43,cGAN,Abnormal_nonTB,500,102,0.204
+cGAN-opt,43,cGAN+W,Normal,500,5,0.01
+cGAN-opt,43,cGAN+W,Abnormal_nonTB,500,226,0.452
+cGAN-opt,43,cGAN+W+SSIM,Normal,500,112,0.224
+cGAN-opt,43,cGAN+W+SSIM,Abnormal_nonTB,500,386,0.772
+cGAN-opt,43,cGAN+W+Perc,Normal,500,26,0.052
+cGAN-opt,43,cGAN+W+Perc,Abnormal_nonTB,500,200,0.4
+cGAN-opt,43,cGAN-opt,Normal,500,87,0.174
+cGAN-opt,43,cGAN-opt,Abnormal_nonTB,500,379,0.758
+cGAN-opt,43,cGAN-opt (60k),Normal,500,3,0.006
+cGAN-opt,43,cGAN-opt (60k),Abnormal_nonTB,500,268,0.536
+cGAN-opt,43,cGAN+W (60k),Normal,500,31,0.062
+cGAN-opt,43,cGAN+W (60k),Abnormal_nonTB,500,237,0.474
+cGAN-opt,43,real test,Normal,760,0,0.0
+cGAN-opt,43,real test,Abnormal_nonTB,760,0,0.0
+cGAN-opt,44,cGAN,Normal,500,0,0.0
+cGAN-opt,44,cGAN,Abnormal_nonTB,500,50,0.1
+cGAN-opt,44,cGAN+W,Normal,500,0,0.0
+cGAN-opt,44,cGAN+W,Abnormal_nonTB,500,289,0.578
+cGAN-opt,44,cGAN+W+SSIM,Normal,500,2,0.004
+cGAN-opt,44,cGAN+W+SSIM,Abnormal_nonTB,500,471,0.942
+cGAN-opt,44,cGAN+W+Perc,Normal,500,0,0.0
+cGAN-opt,44,cGAN+W+Perc,Abnormal_nonTB,500,378,0.756
+cGAN-opt,44,cGAN-opt,Normal,500,3,0.006
+cGAN-opt,44,cGAN-opt,Abnormal_nonTB,500,452,0.904
+cGAN-opt,44,cGAN-opt (60k),Normal,500,0,0.0
+cGAN-opt,44,cGAN-opt (60k),Abnormal_nonTB,500,360,0.72
+cGAN-opt,44,cGAN+W (60k),Normal,500,1,0.002
+cGAN-opt,44,cGAN+W (60k),Abnormal_nonTB,500,384,0.768
+cGAN-opt,44,real test,Normal,760,0,0.0
+cGAN-opt,44,real test,Abnormal_nonTB,760,12,0.015789473684210527
+cGAN-opt (60k),42,cGAN,Normal,500,0,0.0
+cGAN-opt (60k),42,cGAN,Abnormal_nonTB,500,274,0.548
+cGAN-opt (60k),42,cGAN+W,Normal,500,44,0.088
+cGAN-opt (60k),42,cGAN+W,Abnormal_nonTB,500,281,0.562
+cGAN-opt (60k),42,cGAN+W+SSIM,Normal,500,82,0.164
+cGAN-opt (60k),42,cGAN+W+SSIM,Abnormal_nonTB,500,181,0.362
+cGAN-opt (60k),42,cGAN+W+Perc,Normal,500,90,0.18
+cGAN-opt (60k),42,cGAN+W+Perc,Abnormal_nonTB,500,239,0.478
+cGAN-opt (60k),42,cGAN-opt,Normal,500,75,0.15
+cGAN-opt (60k),42,cGAN-opt,Abnormal_nonTB,500,253,0.506
+cGAN-opt (60k),42,cGAN-opt (60k),Normal,500,138,0.276
+cGAN-opt (60k),42,cGAN-opt (60k),Abnormal_nonTB,500,436,0.872
+cGAN-opt (60k),42,cGAN+W (60k),Normal,500,68,0.136
+cGAN-opt (60k),42,cGAN+W (60k),Abnormal_nonTB,500,159,0.318
+cGAN-opt (60k),42,real test,Normal,760,1,0.0013157894736842105
+cGAN-opt (60k),42,real test,Abnormal_nonTB,760,5,0.006578947368421052
+cGAN-opt (60k),43,cGAN,Normal,500,426,0.852
+cGAN-opt (60k),43,cGAN,Abnormal_nonTB,500,167,0.334
+cGAN-opt (60k),43,cGAN+W,Normal,500,224,0.448
+cGAN-opt (60k),43,cGAN+W,Abnormal_nonTB,500,151,0.302
+cGAN-opt (60k),43,cGAN+W+SSIM,Normal,500,225,0.45
+cGAN-opt (60k),43,cGAN+W+SSIM,Abnormal_nonTB,500,32,0.064
+cGAN-opt (60k),43,cGAN+W+Perc,Normal,500,306,0.612
+cGAN-opt (60k),43,cGAN+W+Perc,Abnormal_nonTB,500,26,0.052
+cGAN-opt (60k),43,cGAN-opt,Normal,500,281,0.562
+cGAN-opt (60k),43,cGAN-opt,Abnormal_nonTB,500,74,0.148
+cGAN-opt (60k),43,cGAN-opt (60k),Normal,500,353,0.706
+cGAN-opt (60k),43,cGAN-opt (60k),Abnormal_nonTB,500,203,0.406
+cGAN-opt (60k),43,cGAN+W (60k),Normal,500,307,0.614
+cGAN-opt (60k),43,cGAN+W (60k),Abnormal_nonTB,500,17,0.034
+cGAN-opt (60k),43,real test,Normal,760,56,0.07368421052631578
+cGAN-opt (60k),43,real test,Abnormal_nonTB,760,2,0.002631578947368421
+cGAN-opt (60k),44,cGAN,Normal,500,12,0.024
+cGAN-opt (60k),44,cGAN,Abnormal_nonTB,500,239,0.478
+cGAN-opt (60k),44,cGAN+W,Normal,500,41,0.082
+cGAN-opt (60k),44,cGAN+W,Abnormal_nonTB,500,404,0.808
+cGAN-opt (60k),44,cGAN+W+SSIM,Normal,500,43,0.086
+cGAN-opt (60k),44,cGAN+W+SSIM,Abnormal_nonTB,500,418,0.836
+cGAN-opt (60k),44,cGAN+W+Perc,Normal,500,57,0.114
+cGAN-opt (60k),44,cGAN+W+Perc,Abnormal_nonTB,500,424,0.848
+cGAN-opt (60k),44,cGAN-opt,Normal,500,94,0.188
+cGAN-opt (60k),44,cGAN-opt,Abnormal_nonTB,500,347,0.694
+cGAN-opt (60k),44,cGAN-opt (60k),Normal,500,89,0.178
+cGAN-opt (60k),44,cGAN-opt (60k),Abnormal_nonTB,500,472,0.944
+cGAN-opt (60k),44,cGAN+W (60k),Normal,500,45,0.09
+cGAN-opt (60k),44,cGAN+W (60k),Abnormal_nonTB,500,323,0.646
+cGAN-opt (60k),44,real test,Normal,760,1,0.0013157894736842105
+cGAN-opt (60k),44,real test,Abnormal_nonTB,760,11,0.014473684210526316
+cGAN+W (60k),42,cGAN,Normal,500,0,0.0
+cGAN+W (60k),42,cGAN,Abnormal_nonTB,500,304,0.608
+cGAN+W (60k),42,cGAN+W,Normal,500,24,0.048
+cGAN+W (60k),42,cGAN+W,Abnormal_nonTB,500,407,0.814
+cGAN+W (60k),42,cGAN+W+SSIM,Normal,500,259,0.518
+cGAN+W (60k),42,cGAN+W+SSIM,Abnormal_nonTB,500,475,0.95
+cGAN+W (60k),42,cGAN+W+Perc,Normal,500,140,0.28
+cGAN+W (60k),42,cGAN+W+Perc,Abnormal_nonTB,500,377,0.754
+cGAN+W (60k),42,cGAN-opt,Normal,500,51,0.102
+cGAN+W (60k),42,cGAN-opt,Abnormal_nonTB,500,262,0.524
+cGAN+W (60k),42,cGAN-opt (60k),Normal,500,37,0.074
+cGAN+W (60k),42,cGAN-opt (60k),Abnormal_nonTB,500,290,0.58
+cGAN+W (60k),42,cGAN+W (60k),Normal,500,243,0.486
+cGAN+W (60k),42,cGAN+W (60k),Abnormal_nonTB,500,472,0.944
+cGAN+W (60k),42,real test,Normal,760,0,0.0
+cGAN+W (60k),42,real test,Abnormal_nonTB,760,1,0.0013157894736842105
+cGAN+W (60k),43,cGAN,Normal,500,0,0.0
+cGAN+W (60k),43,cGAN,Abnormal_nonTB,500,365,0.73
+cGAN+W (60k),43,cGAN+W,Normal,500,0,0.0
+cGAN+W (60k),43,cGAN+W,Abnormal_nonTB,500,425,0.85
+cGAN+W (60k),43,cGAN+W+SSIM,Normal,500,28,0.056
+cGAN+W (60k),43,cGAN+W+SSIM,Abnormal_nonTB,500,441,0.882
+cGAN+W (60k),43,cGAN+W+Perc,Normal,500,5,0.01
+cGAN+W (60k),43,cGAN+W+Perc,Abnormal_nonTB,500,350,0.7
+cGAN+W (60k),43,cGAN-opt,Normal,500,2,0.004
+cGAN+W (60k),43,cGAN-opt,Abnormal_nonTB,500,334,0.668
+cGAN+W (60k),43,cGAN-opt (60k),Normal,500,1,0.002
+cGAN+W (60k),43,cGAN-opt (60k),Abnormal_nonTB,500,365,0.73
+cGAN+W (60k),43,cGAN+W (60k),Normal,500,27,0.054
+cGAN+W (60k),43,cGAN+W (60k),Abnormal_nonTB,500,476,0.952
+cGAN+W (60k),43,real test,Normal,760,0,0.0
+cGAN+W (60k),43,real test,Abnormal_nonTB,760,0,0.0
+cGAN+W (60k),44,cGAN,Normal,500,0,0.0
+cGAN+W (60k),44,cGAN,Abnormal_nonTB,500,174,0.348
+cGAN+W (60k),44,cGAN+W,Normal,500,6,0.012
+cGAN+W (60k),44,cGAN+W,Abnormal_nonTB,500,286,0.572
+cGAN+W (60k),44,cGAN+W+SSIM,Normal,500,61,0.122
+cGAN+W (60k),44,cGAN+W+SSIM,Abnormal_nonTB,500,444,0.888
+cGAN+W (60k),44,cGAN+W+Perc,Normal,500,66,0.132
+cGAN+W (60k),44,cGAN+W+Perc,Abnormal_nonTB,500,235,0.47
+cGAN+W (60k),44,cGAN-opt,Normal,500,19,0.038
+cGAN+W (60k),44,cGAN-opt,Abnormal_nonTB,500,217,0.434
+cGAN+W (60k),44,cGAN-opt (60k),Normal,500,3,0.006
+cGAN+W (60k),44,cGAN-opt (60k),Abnormal_nonTB,500,256,0.512
+cGAN+W (60k),44,cGAN+W (60k),Normal,500,249,0.498
+cGAN+W (60k),44,cGAN+W (60k),Abnormal_nonTB,500,467,0.934
+cGAN+W (60k),44,real test,Normal,760,0,0.0
+cGAN+W (60k),44,real test,Abnormal_nonTB,760,0,0.0

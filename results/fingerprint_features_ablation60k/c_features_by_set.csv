@@ -1,0 +1,57 @@
+generator,cls,version,feature_set,model,n_per_group,cv_acc,cv_auc
+cgan_opt_60k,Abnormal_TB,matched,32 x 32 thumbnail,logistic,441,0.935374149659864,0.9812835186984846
+cgan_opt_60k,Abnormal_TB,matched,intensity statistics,gboost,441,0.8934240362811792,0.9585357952704892
+cgan_opt_60k,Abnormal_TB,matched,border only,gboost,441,0.8367346938775511,0.9163620096564702
+cgan_opt_60k,Abnormal_TB,matched,16 x 16 thumbnail,gboost,441,0.8219954648526077,0.9043402697435738
+cgan_opt_60k,Abnormal_TB,raw,32 x 32 thumbnail,logistic,441,0.9342403628117913,0.9816897280454132
+cgan_opt_60k,Abnormal_TB,raw,intensity statistics,gboost,441,0.8741496598639455,0.9452337246311979
+cgan_opt_60k,Abnormal_TB,raw,border only,gboost,441,0.8356009070294784,0.9188558265331832
+cgan_opt_60k,Abnormal_TB,raw,16 x 16 thumbnail,gboost,441,0.8253968253968254,0.9052863775895847
+cgan_opt_60k,Abnormal_nonTB,matched,32 x 32 thumbnail,logistic,500,0.974,0.99604
+cgan_opt_60k,Abnormal_nonTB,matched,16 x 16 thumbnail,logistic,500,0.85,0.923648
+cgan_opt_60k,Abnormal_nonTB,matched,intensity statistics,gboost,500,0.835,0.9237479999999999
+cgan_opt_60k,Abnormal_nonTB,matched,border only,gboost,500,0.774,0.8641960000000001
+cgan_opt_60k,Abnormal_nonTB,raw,32 x 32 thumbnail,logistic,500,0.974,0.9961880000000001
+cgan_opt_60k,Abnormal_nonTB,raw,intensity statistics,gboost,500,0.852,0.9260280000000001
+cgan_opt_60k,Abnormal_nonTB,raw,16 x 16 thumbnail,logistic,500,0.848,0.923912
+cgan_opt_60k,Abnormal_nonTB,raw,border only,gboost,500,0.777,0.866364
+cgan_opt_60k,Normal,matched,32 x 32 thumbnail,logistic,500,0.983,0.9972639999999999
+cgan_opt_60k,Normal,matched,16 x 16 thumbnail,logistic,500,0.883,0.944704
+cgan_opt_60k,Normal,matched,intensity statistics,gboost,500,0.85,0.93198
+cgan_opt_60k,Normal,matched,border only,logistic,500,0.789,0.854556
+cgan_opt_60k,Normal,raw,32 x 32 thumbnail,logistic,500,0.984,0.997288
+cgan_opt_60k,Normal,raw,16 x 16 thumbnail,logistic,500,0.885,0.9447920000000001
+cgan_opt_60k,Normal,raw,intensity statistics,gboost,500,0.86,0.932376
+cgan_opt_60k,Normal,raw,border only,gboost,500,0.795,0.877624
+cgan_w,Abnormal_TB,matched,32 x 32 thumbnail,logistic,441,0.9489795918367347,0.9890323476329308
+cgan_w,Abnormal_TB,matched,intensity statistics,gboost,441,0.8979591836734694,0.9599498151490377
+cgan_w,Abnormal_TB,matched,16 x 16 thumbnail,logistic,441,0.8333333333333334,0.901080311187211
+cgan_w,Abnormal_TB,matched,border only,gboost,441,0.7857142857142857,0.8694371172505283
+cgan_w,Abnormal_TB,raw,32 x 32 thumbnail,logistic,441,0.9478458049886621,0.9891866043469542
+cgan_w,Abnormal_TB,raw,intensity statistics,gboost,441,0.9195011337868481,0.9725680143561583
+cgan_w,Abnormal_TB,raw,16 x 16 thumbnail,logistic,441,0.8356009070294784,0.9005147032357916
+cgan_w,Abnormal_TB,raw,border only,gboost,441,0.7732426303854876,0.8674472056396255
+cgan_w,Abnormal_nonTB,matched,32 x 32 thumbnail,logistic,500,0.973,0.998064
+cgan_w,Abnormal_nonTB,matched,16 x 16 thumbnail,logistic,500,0.877,0.9385120000000001
+cgan_w,Abnormal_nonTB,matched,intensity statistics,gboost,500,0.833,0.8968119999999999
+cgan_w,Abnormal_nonTB,matched,border only,logistic,500,0.785,0.8489720000000001
+cgan_w,Abnormal_nonTB,raw,32 x 32 thumbnail,logistic,500,0.973,0.9981199999999999
+cgan_w,Abnormal_nonTB,raw,16 x 16 thumbnail,logistic,500,0.878,0.93784
+cgan_w,Abnormal_nonTB,raw,intensity statistics,gboost,500,0.858,0.931648
+cgan_w,Abnormal_nonTB,raw,border only,logistic,500,0.78,0.8464639999999999
+cgan_w,Normal,matched,32 x 32 thumbnail,logistic,500,0.992,0.999448
+cgan_w,Normal,matched,16 x 16 thumbnail,logistic,500,0.901,0.958876
+cgan_w,Normal,matched,intensity statistics,gboost,500,0.879,0.9499320000000001
+cgan_w,Normal,matched,border only,logistic,500,0.823,0.890024
+cgan_w,Normal,raw,32 x 32 thumbnail,logistic,500,0.992,0.9994799999999999
+cgan_w,Normal,raw,intensity statistics,gboost,500,0.931,0.981156
+cgan_w,Normal,raw,16 x 16 thumbnail,logistic,500,0.901,0.9585680000000001
+cgan_w,Normal,raw,border only,logistic,500,0.831,0.890064
+dcgan,Abnormal_TB,matched,32 x 32 thumbnail,logistic,441,0.9829931972789115,0.9982980342552743
+dcgan,Abnormal_TB,matched,16 x 16 thumbnail,logistic,441,0.9569160997732427,0.9870784292553
+dcgan,Abnormal_TB,matched,intensity statistics,gboost,441,0.9319727891156463,0.9787434248075647
+dcgan,Abnormal_TB,matched,border only,gboost,441,0.927437641723356,0.9794889989253448
+dcgan,Abnormal_TB,raw,32 x 32 thumbnail,logistic,441,0.9829931972789115,0.9983083180362092
+dcgan,Abnormal_TB,raw,16 x 16 thumbnail,logistic,441,0.9580498866213152,0.9869910171173533
+dcgan,Abnormal_TB,raw,intensity statistics,gboost,441,0.9297052154195011,0.9799620528483504
+dcgan,Abnormal_TB,raw,border only,gboost,441,0.9217687074829932,0.9786354451077482

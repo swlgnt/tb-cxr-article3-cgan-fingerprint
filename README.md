@@ -2,7 +2,7 @@
 
 Code, data splits, per-generator results and manuscript figures for the study of the same title
 (Swalaganata, Astuti & Hendradi; manuscript in preparation for journal submission).
-Version 1.1.0 (2026-12-01); see `CHANGELOG.md`.
+Version 1.2.0 (2026-12-01); see `CHANGELOG.md`.
 
 The study trains five class-conditional GAN variants on one DCGAN backbone for three-class chest radiograph
 synthesis (Normal, non-TB abnormal, TB) on TBX11K, adding one loss term at a time (Wasserstein loss with
@@ -12,9 +12,10 @@ previous study. The full model (cGAN-opt) and, as a control for training length,
 validation images (FID, KID with bootstrap confidence intervals, precision/recall/density/coverage,
 memorization, diversity) and by four checks with thresholds fixed in advance: (a) class consistency judged by
 20 real-trained classifiers, (b) real TB images replaced by synthetic TB images, (cas) all classes synthetic,
-and (c) real-versus-synthetic separability. Two analyses were added after the first results: threshold-free TB
-metrics (TB AUC, TB sensitivity at fixed specificity) and a fingerprint probe (do classifiers trained with
-synthetic TB images label synthetic Normal and non-TB abnormal images as TB?).
+and (c) real-versus-synthetic separability. Analyses added after the first results: threshold-free TB
+metrics (TB AUC, TB sensitivity at fixed specificity, with thresholds set on the test or on the validation
+images), a fingerprint probe (do classifiers trained with synthetic TB images label synthetic Normal and non-TB
+abnormal images as TB?), a cross-generator version of the probe, and a breakdown of check (c) by feature set.
 
 ## Contents
 
@@ -33,7 +34,9 @@ synthetic TB images label synthetic Normal and non-TB abnormal images as TB?).
 | `results/gan/` | Training logs per generator (`fid_log.csv`, `losses.csv`, `done.json`); `cgan_w_60k/` = cGAN+W (60k) |
 | `results/quality/` | Per-class image-quality reports per generator |
 | `results/synthetic_checks/` | Checks (a), (b), (cas) and (c) per generator, with the pre-specified decision |
-| `results/fingerprint_probe/` | Fingerprint probe, TB operating points and threshold-free TB metrics (per run and summary) |
+| `results/fingerprint_probe/` | Fingerprint probe, TB operating points, threshold-free TB metrics and TB sensitivity with validation thresholds (`tb_val_threshold*`), per run and summary |
+| `results/fingerprint_probe/cross_generator/` | Cross-generator probe: probe classifiers of each generator labeling synthetic Normal and non-TB abnormal images of every conditional generator |
+| `results/fingerprint_features*/` | Check (c) broken down by feature set (intensity statistics, 16 × 16 and 32 × 32 thumbnails, border) |
 | `results/fingerprint_probe_ablation60k/` | Same for cGAN+W (60k) (`cgan_w` in these files is the 60,000-step model) |
 | `results/setup/` | Setup reports of the two work folders |
 | `figures/manuscript/` | Figures 1-5 as in the manuscript (PDF and PNG) with captions (`figure_captions.md`) |
@@ -50,7 +53,7 @@ reasonable request.
 
 ## Reproducing
 
-1. Python 3.12, PyTorch 2.15.0 with CUDA 13.4 (one NVIDIA GeForce RTX 3050, 8 GB); install PyTorch for your CUDA version, then `pip install -r requirements.txt`.
+1. Python 3.12, PyTorch 2.15.0 with CUDA 13.4 (one NVIDIA GeForce RTX 3050, 8 GB); the real-data baseline and judge classifiers from the previous study were trained with PyTorch 2.14.1 (CUDA 13.2); install PyTorch for your CUDA version, then `pip install -r requirements.txt`.
 2. Place TBX11K under `data/TBX11K` (see `paths` in `config.yaml`).
 3. Previous-study components (splits, TB-only DCGAN, 20 baseline classifiers used as judges in check a):
    `01_prepare_data.py`, `02_make_splits.py`, `02b_train_gan.py`, `02c_generate_synthetic.py`,
@@ -64,9 +67,14 @@ reasonable request.
 6. Summary and statistics: `18_summary_cgan.py`, `19_bootstrap_quality_cgan.py`.
 7. Added analyses: `20_fingerprint_probe_cgan.py --part metrics` and `--part probe` (TB operating points and the
    fingerprint probe), `20b_tb_threshold_free.py` (threshold-free TB metrics); run each with both configurations.
-8. Figures: `22d_figure1_workflow.py` (Fig. 1) and
-   `22c_figures_artikel3.py --config config_cgan.yaml --config60 config_cgan_ablasi60k.yaml --only fig2,fig3,fig4,figS1`
-   (Figs. 2-5; `figS1_fingerprint` is Fig. 5 of the manuscript).
+   Then `24_tb_val_thresholds.py` (thresholds set on validation images) and `25_fingerprint_features.py` (check c
+   by feature set), each with both configurations, and
+   `26_cross_generator_probe.py --config config_cgan.yaml --config60 config_cgan_ablasi60k.yaml` (needs the probe
+   classifier weights; inference only). `run_revisi5_artikel3.bat` runs these steps and Fig. 4.
+8. Figures: `22d_figure1_workflow.py` (Fig. 1),
+   `22c_figures_artikel3.py --config config_cgan.yaml --config60 config_cgan_ablasi60k.yaml --only fig2,fig3,figS1`
+   (Figs. 2, 3 and 5; `figS1_fingerprint` is Fig. 5 of the manuscript) and
+   `22e_figure4_v4.py --config config_cgan.yaml --config60 config_cgan_ablasi60k.yaml` (Fig. 4).
 
 `quick_test_cgan.py` runs the 40,000-step pipeline on a tiny synthetic dataset as a smoke test.
 

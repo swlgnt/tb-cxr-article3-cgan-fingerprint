@@ -1,0 +1,86 @@
+==============================================================================================================
+SENSITIVITAS TB DENGAN AMBANG DARI VALIDASI (Revisi 5, analisis tambahan artikel 3)
+==============================================================================================================
+
+median [min-maks] per generator x sumber
+  generator       sumber     n  sens@95 (val)      spes test          sens@95 (test)     sens@99 (val)      spes test          sens@99 (test)     
+  real (baseline) baseline   3  1.00 [1.00-1.00]   0.95 [0.95-0.96]   1.00 [1.00-1.00]   1.00 [1.00-1.00]   0.99 [0.99-0.99]   1.00 [1.00-1.00]   
+  cgan            b          3  0.64 [0.40-0.79]   0.96 [0.95-0.96]   0.68 [0.50-0.82]   0.33 [0.14-0.56]   0.99 [0.99-1.00]   0.34 [0.21-0.59]   
+  cgan            cas        3  0.44 [0.40-0.50]   0.95 [0.95-0.96]   0.45 [0.43-0.55]   0.20 [0.15-0.25]   0.99 [0.99-1.00]   0.24 [0.20-0.29]   
+  cgan_opt        b          3  0.73 [0.66-0.91]   0.95 [0.93-0.95]   0.74 [0.64-0.87]   0.56 [0.33-0.79]   0.99 [0.98-0.99]   0.56 [0.36-0.75]   
+  cgan_opt        b_rerun    3  0.79 [0.76-0.94]   0.95 [0.93-0.96]   0.79 [0.72-0.95]   0.64 [0.60-0.83]   0.99 [0.99-0.99]   0.64 [0.60-0.84]   
+  cgan_opt        cas        3  0.76 [0.75-0.80]   0.95 [0.95-0.96]   0.77 [0.75-0.84]   0.49 [0.38-0.53]   0.99 [0.99-1.00]   0.50 [0.44-0.57]   
+  cgan_opt_60k    b          3  0.80 [0.63-0.81]   0.95 [0.95-0.95]   0.81 [0.62-0.83]   0.71 [0.51-0.73]   0.99 [0.98-0.99]   0.61 [0.52-0.69]   
+  cgan_opt_60k    b_rerun    3  0.79 [0.12-0.79]   0.94 [0.93-0.94]   0.77 [0.10-0.78]   0.54 [0.05-0.67]   0.99 [0.98-1.00]   0.64 [0.05-0.66]   
+  cgan_opt_60k    cas        3  0.87 [0.83-0.90]   0.95 [0.95-0.96]   0.88 [0.87-0.92]   0.67 [0.63-0.68]   0.99 [0.99-0.99]   0.70 [0.65-0.71]   
+  cgan_w          b          3  0.79 [0.65-0.88]   0.95 [0.94-0.96]   0.81 [0.65-0.87]   0.66 [0.40-0.77]   0.99 [0.99-0.99]   0.67 [0.47-0.71]   
+  cgan_w          b_rerun    3  0.73 [0.72-0.73]   0.96 [0.93-0.96]   0.73 [0.69-0.75]   0.62 [0.60-0.64]   0.99 [0.98-0.99]   0.60 [0.56-0.65]   
+  cgan_w          cas        3  0.93 [0.89-0.94]   0.96 [0.95-0.96]   0.94 [0.92-0.94]   0.68 [0.63-0.85]   0.99 [0.99-1.00]   0.78 [0.69-0.86]   
+  cgan_w_perc     b          3  0.93 [0.89-0.93]   0.95 [0.94-0.95]   0.92 [0.89-0.93]   0.77 [0.77-0.83]   0.99 [0.99-0.99]   0.80 [0.79-0.81]   
+  cgan_w_perc     cas        3  0.85 [0.83-0.87]   0.95 [0.94-0.96]   0.84 [0.84-0.84]   0.69 [0.68-0.70]   0.99 [0.99-0.99]   0.68 [0.68-0.70]   
+  cgan_w_ssim     b          3  0.90 [0.70-0.92]   0.95 [0.95-0.95]   0.91 [0.70-0.91]   0.75 [0.63-0.78]   0.99 [0.99-0.99]   0.74 [0.60-0.75]   
+  cgan_w_ssim     cas        3  0.83 [0.75-0.93]   0.96 [0.94-0.96]   0.84 [0.75-0.94]   0.67 [0.65-0.77]   0.99 [0.99-0.99]   0.71 [0.65-0.81]   
+  dcgan           b          3  0.88 [0.84-0.90]   0.95 [0.95-0.96]   0.90 [0.84-0.90]   0.69 [0.63-0.79]   0.99 [0.98-0.99]   0.69 [0.69-0.74]   
+  cgan_opt        b_all      6  0.77 [0.66-0.94]   0.95 [0.93-0.96]   0.76 [0.64-0.95]   0.62 [0.33-0.83]   0.99 [0.98-0.99]   0.62 [0.36-0.84]   
+  cgan_opt_60k    b_all      6  0.79 [0.12-0.81]   0.94 [0.93-0.95]   0.77 [0.10-0.83]   0.60 [0.05-0.73]   0.99 [0.98-1.00]   0.63 [0.05-0.69]   
+  cgan_w          b_all      6  0.73 [0.65-0.88]   0.95 [0.93-0.96]   0.74 [0.65-0.87]   0.63 [0.40-0.77]   0.99 [0.98-0.99]   0.63 [0.47-0.71]   
+
+  (val)  = ambang dari citra Normal + non-TB validasi, diterapkan ke test.
+  spes test = spesifisitas yang tercapai di test dengan ambang validasi.
+  (test) = ambang dari citra bukan-TB test (= angka Tabel 4 sekarang, dihitung ulang sebagai pembanding).
+
+Per run
+  real (baseline) baseline s42   sens@95 val 1.000 (spes 0.954) test 1.000 | sens@99 val 1.000 (spes 0.988) test 1.000
+  real (baseline) baseline s43   sens@95 val 1.000 (spes 0.952) test 1.000 | sens@99 val 1.000 (spes 0.989) test 1.000
+  real (baseline) baseline s44   sens@95 val 1.000 (spes 0.955) test 1.000 | sens@99 val 1.000 (spes 0.989) test 1.000
+  cgan            b        s42   sens@95 val 0.397 (spes 0.963) test 0.500 | sens@99 val 0.143 (spes 0.995) test 0.206
+  cgan            b        s43   sens@95 val 0.786 (spes 0.963) test 0.817 | sens@99 val 0.556 (spes 0.992) test 0.587
+  cgan            b        s44   sens@95 val 0.643 (spes 0.953) test 0.683 | sens@99 val 0.325 (spes 0.992) test 0.341
+  cgan            cas      s42   sens@95 val 0.500 (spes 0.953) test 0.548 | sens@99 val 0.151 (spes 0.997) test 0.286
+  cgan            cas      s43   sens@95 val 0.405 (spes 0.961) test 0.429 | sens@99 val 0.198 (spes 0.992) test 0.198
+  cgan            cas      s44   sens@95 val 0.437 (spes 0.953) test 0.452 | sens@99 val 0.246 (spes 0.989) test 0.238
+  cgan_opt        b        s42   sens@95 val 0.730 (spes 0.955) test 0.738 | sens@99 val 0.563 (spes 0.988) test 0.563
+  cgan_opt        b        s43   sens@95 val 0.913 (spes 0.934) test 0.873 | sens@99 val 0.794 (spes 0.983) test 0.746
+  cgan_opt        b        s44   sens@95 val 0.659 (spes 0.948) test 0.643 | sens@99 val 0.325 (spes 0.995) test 0.357
+  cgan_opt        b_rerun  s42   sens@95 val 0.786 (spes 0.955) test 0.786 | sens@99 val 0.643 (spes 0.989) test 0.643
+  cgan_opt        b_rerun  s43   sens@95 val 0.944 (spes 0.957) test 0.952 | sens@99 val 0.833 (spes 0.991) test 0.841
+  cgan_opt        b_rerun  s44   sens@95 val 0.762 (spes 0.932) test 0.722 | sens@99 val 0.603 (spes 0.991) test 0.603
+  cgan_opt        cas      s42   sens@95 val 0.746 (spes 0.946) test 0.746 | sens@99 val 0.492 (spes 0.990) test 0.500
+  cgan_opt        cas      s43   sens@95 val 0.802 (spes 0.960) test 0.841 | sens@99 val 0.532 (spes 0.993) test 0.571
+  cgan_opt        cas      s44   sens@95 val 0.762 (spes 0.954) test 0.770 | sens@99 val 0.381 (spes 0.995) test 0.444
+  cgan_opt_60k    b        s42   sens@95 val 0.802 (spes 0.953) test 0.825 | sens@99 val 0.730 (spes 0.984) test 0.611
+  cgan_opt_60k    b        s43   sens@95 val 0.635 (spes 0.947) test 0.619 | sens@99 val 0.508 (spes 0.991) test 0.516
+  cgan_opt_60k    b        s44   sens@95 val 0.810 (spes 0.952) test 0.810 | sens@99 val 0.714 (spes 0.986) test 0.690
+  cgan_opt_60k    b_rerun  s42   sens@95 val 0.794 (spes 0.941) test 0.778 | sens@99 val 0.540 (spes 0.995) test 0.643
+  cgan_opt_60k    b_rerun  s43   sens@95 val 0.119 (spes 0.927) test 0.103 | sens@99 val 0.048 (spes 0.984) test 0.048
+  cgan_opt_60k    b_rerun  s44   sens@95 val 0.794 (spes 0.937) test 0.770 | sens@99 val 0.667 (spes 0.988) test 0.659
+  cgan_opt_60k    cas      s42   sens@95 val 0.833 (spes 0.956) test 0.881 | sens@99 val 0.627 (spes 0.991) test 0.651
+  cgan_opt_60k    cas      s43   sens@95 val 0.905 (spes 0.954) test 0.921 | sens@99 val 0.667 (spes 0.991) test 0.698
+  cgan_opt_60k    cas      s44   sens@95 val 0.865 (spes 0.951) test 0.865 | sens@99 val 0.683 (spes 0.991) test 0.706
+  cgan_w          b        s42   sens@95 val 0.651 (spes 0.953) test 0.651 | sens@99 val 0.405 (spes 0.994) test 0.468
+  cgan_w          b        s43   sens@95 val 0.881 (spes 0.944) test 0.873 | sens@99 val 0.770 (spes 0.988) test 0.714
+  cgan_w          b        s44   sens@95 val 0.794 (spes 0.958) test 0.810 | sens@99 val 0.659 (spes 0.993) test 0.667
+  cgan_w          b_rerun  s42   sens@95 val 0.730 (spes 0.959) test 0.746 | sens@99 val 0.643 (spes 0.993) test 0.651
+  cgan_w          b_rerun  s43   sens@95 val 0.722 (spes 0.928) test 0.690 | sens@99 val 0.595 (spes 0.986) test 0.556
+  cgan_w          b_rerun  s44   sens@95 val 0.730 (spes 0.956) test 0.730 | sens@99 val 0.619 (spes 0.984) test 0.603
+  cgan_w          cas      s42   sens@95 val 0.889 (spes 0.962) test 0.921 | sens@99 val 0.627 (spes 0.996) test 0.778
+  cgan_w          cas      s43   sens@95 val 0.929 (spes 0.955) test 0.937 | sens@99 val 0.683 (spes 0.991) test 0.690
+  cgan_w          cas      s44   sens@95 val 0.937 (spes 0.949) test 0.937 | sens@99 val 0.849 (spes 0.990) test 0.857
+  cgan_w_perc     b        s42   sens@95 val 0.929 (spes 0.947) test 0.929 | sens@99 val 0.770 (spes 0.991) test 0.786
+  cgan_w_perc     b        s43   sens@95 val 0.929 (spes 0.941) test 0.921 | sens@99 val 0.833 (spes 0.988) test 0.802
+  cgan_w_perc     b        s44   sens@95 val 0.889 (spes 0.954) test 0.889 | sens@99 val 0.770 (spes 0.992) test 0.810
+  cgan_w_perc     cas      s42   sens@95 val 0.849 (spes 0.947) test 0.841 | sens@99 val 0.698 (spes 0.988) test 0.683
+  cgan_w_perc     cas      s43   sens@95 val 0.865 (spes 0.942) test 0.841 | sens@99 val 0.690 (spes 0.995) test 0.698
+  cgan_w_perc     cas      s44   sens@95 val 0.833 (spes 0.956) test 0.841 | sens@99 val 0.683 (spes 0.990) test 0.683
+  cgan_w_ssim     b        s42   sens@95 val 0.905 (spes 0.953) test 0.913 | sens@99 val 0.746 (spes 0.993) test 0.754
+  cgan_w_ssim     b        s43   sens@95 val 0.921 (spes 0.947) test 0.913 | sens@99 val 0.778 (spes 0.986) test 0.738
+  cgan_w_ssim     b        s44   sens@95 val 0.698 (spes 0.949) test 0.698 | sens@99 val 0.627 (spes 0.986) test 0.595
+  cgan_w_ssim     cas      s42   sens@95 val 0.754 (spes 0.943) test 0.746 | sens@99 val 0.651 (spes 0.990) test 0.651
+  cgan_w_ssim     cas      s43   sens@95 val 0.929 (spes 0.959) test 0.937 | sens@99 val 0.770 (spes 0.992) test 0.810
+  cgan_w_ssim     cas      s44   sens@95 val 0.833 (spes 0.962) test 0.841 | sens@99 val 0.675 (spes 0.992) test 0.714
+  dcgan           b        s42   sens@95 val 0.841 (spes 0.954) test 0.841 | sens@99 val 0.690 (spes 0.987) test 0.690
+  dcgan           b        s43   sens@95 val 0.897 (spes 0.947) test 0.897 | sens@99 val 0.786 (spes 0.981) test 0.738
+  dcgan           b        s44   sens@95 val 0.881 (spes 0.961) test 0.905 | sens@99 val 0.635 (spes 0.992) test 0.690
+
+Run tanpa val_predictions.csv / test_predictions.csv:
+  (tidak ada)

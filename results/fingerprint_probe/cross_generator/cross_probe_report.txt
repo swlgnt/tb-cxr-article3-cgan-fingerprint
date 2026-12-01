@@ -1,0 +1,91 @@
+====================================================================================================
+PROBE SILANG GENERATOR (Revisi 5, analisis tambahan, deskriptif)
+====================================================================================================
+
+Fraksi citra Normal + non-TB (gabungan) yang diprediksi TB; rata-rata 3 seed.
+Baris = generator yang TB sintetisnya dipakai melatih classifier (uji b, run probe).
+Kolom = sumber citra yang diprediksi. Diagonal = Tabel 5 (harus sama).
+
+source            cGAN  cGAN+W  cGAN+W+SSIM  cGAN+W+Perc  cGAN-opt  cGAN-opt (60k)  cGAN+W (60k)  real test
+probe_generator                                                                                            
+cGAN+W           0.340   0.724        0.668        0.466     0.476           0.424         0.538      0.024
+cGAN-opt         0.124   0.323        0.604        0.425     0.597           0.421         0.438      0.009
+cGAN-opt (60k)   0.373   0.382        0.327        0.381     0.375           0.564         0.306      0.017
+cGAN+W (60k)     0.281   0.383        0.569        0.391     0.295           0.317         0.645      0.000
+
+Rentang antar seed (min-maks):
+  cGAN+W           <- cGAN             0.340 [0.244-0.475]
+  cGAN+W           <- cGAN+W           0.724 [0.536-0.844]
+  cGAN+W           <- cGAN+W (60k)     0.538 [0.431-0.606]
+  cGAN+W           <- cGAN+W+Perc      0.466 [0.394-0.551]
+  cGAN+W           <- cGAN+W+SSIM      0.668 [0.513-0.798]
+  cGAN+W           <- cGAN-opt         0.476 [0.381-0.603]
+  cGAN+W           <- cGAN-opt (60k)   0.424 [0.353-0.558]
+  cGAN+W           <- real test        0.024 [0.002-0.062]
+  cGAN+W (60k)     <- cGAN             0.281 [0.174-0.365]
+  cGAN+W (60k)     <- cGAN+W           0.383 [0.292-0.431]
+  cGAN+W (60k)     <- cGAN+W (60k)     0.645 [0.503-0.716]
+  cGAN+W (60k)     <- cGAN+W+Perc      0.391 [0.301-0.517]
+  cGAN+W (60k)     <- cGAN+W+SSIM      0.569 [0.469-0.734]
+  cGAN+W (60k)     <- cGAN-opt         0.295 [0.236-0.336]
+  cGAN+W (60k)     <- cGAN-opt (60k)   0.317 [0.259-0.366]
+  cGAN+W (60k)     <- real test        0.000 [0.000-0.001]
+  cGAN-opt         <- cGAN             0.124 [0.050-0.219]
+  cGAN-opt         <- cGAN+W           0.323 [0.231-0.450]
+  cGAN-opt         <- cGAN+W (60k)     0.438 [0.268-0.662]
+  cGAN-opt         <- cGAN+W+Perc      0.425 [0.226-0.672]
+  cGAN-opt         <- cGAN+W+SSIM      0.604 [0.473-0.841]
+  cGAN-opt         <- cGAN-opt         0.597 [0.455-0.869]
+  cGAN-opt         <- cGAN-opt (60k)   0.421 [0.271-0.631]
+  cGAN-opt         <- real test        0.009 [0.000-0.019]
+  cGAN-opt (60k)   <- cGAN             0.373 [0.251-0.593]
+  cGAN-opt (60k)   <- cGAN+W           0.382 [0.325-0.445]
+  cGAN-opt (60k)   <- cGAN+W (60k)     0.306 [0.227-0.368]
+  cGAN-opt (60k)   <- cGAN+W+Perc      0.381 [0.329-0.481]
+  cGAN-opt (60k)   <- cGAN+W+SSIM      0.327 [0.257-0.461]
+  cGAN-opt (60k)   <- cGAN-opt         0.375 [0.328-0.441]
+  cGAN-opt (60k)   <- cGAN-opt (60k)   0.564 [0.556-0.574]
+  cGAN-opt (60k)   <- real test        0.017 [0.004-0.038]
+
+Di luar diagonal (generator lain, tanpa citra asli): median 0.382, rentang 0.124-0.668
+Diagonal: cGAN+W 0.724, cGAN-opt 0.597, cGAN-opt (60k) 0.564, cGAN+W (60k) 0.645
+Citra asli: cGAN+W 0.024, cGAN-opt 0.009, cGAN-opt (60k) 0.017, cGAN+W (60k) 0.000
+
+Per seed:
+seed                               42     43     44
+probe_generator source                             
+cGAN+W          cGAN            0.244  0.475  0.302
+                cGAN+W          0.844  0.793  0.536
+                cGAN+W (60k)    0.576  0.606  0.431
+                cGAN+W+Perc     0.452  0.551  0.394
+                cGAN+W+SSIM     0.798  0.693  0.513
+                cGAN-opt        0.445  0.603  0.381
+                cGAN-opt (60k)  0.361  0.558  0.353
+                real test       0.002  0.062  0.009
+cGAN+W (60k)    cGAN            0.304  0.365  0.174
+                cGAN+W          0.431  0.425  0.292
+                cGAN+W (60k)    0.715  0.503  0.716
+                cGAN+W+Perc     0.517  0.355  0.301
+                cGAN+W+SSIM     0.734  0.469  0.505
+                cGAN-opt        0.313  0.336  0.236
+                cGAN-opt (60k)  0.327  0.366  0.259
+                real test       0.001  0.000  0.000
+cGAN-opt        cGAN            0.219  0.102  0.050
+                cGAN+W          0.450  0.231  0.289
+                cGAN+W (60k)    0.662  0.268  0.385
+                cGAN+W+Perc     0.672  0.226  0.378
+                cGAN+W+SSIM     0.841  0.498  0.473
+                cGAN-opt        0.869  0.466  0.455
+                cGAN-opt (60k)  0.631  0.271  0.360
+                real test       0.019  0.000  0.008
+cGAN-opt (60k)  cGAN            0.274  0.593  0.251
+                cGAN+W          0.325  0.375  0.445
+                cGAN+W (60k)    0.227  0.324  0.368
+                cGAN+W+Perc     0.329  0.332  0.481
+                cGAN+W+SSIM     0.263  0.257  0.461
+                cGAN-opt        0.328  0.355  0.441
+                cGAN-opt (60k)  0.574  0.556  0.561
+                real test       0.004  0.038  0.008
+
+Dilewati:
+  (tidak ada)

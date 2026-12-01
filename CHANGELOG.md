@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.0 (2026-12-01)
+
+- Added analyses from the manuscript revision: TB sensitivity at 95% and 99% specificity with thresholds set on the
+  validation images (`24_tb_val_thresholds.py`), check (c) broken down by feature set
+  (`25_fingerprint_features.py`) and a cross-generator fingerprint probe (`26_cross_generator_probe.py`), with
+  results in `results/fingerprint_probe/`, `results/fingerprint_probe/cross_generator/` and
+  `results/fingerprint_features*/`; `run_revisi5_artikel3.bat` runs them.
+- Fig. 4 updated (`22e_figure4_v4.py`): seed medians in panel (b), as in Table 4; dashed lines for the
+  pre-specified thresholds (0.80 and 0.50 times the baseline) in panels (a) and (c). Caption updated.
+- README: software versions now state that the baseline and judge classifiers of the previous study were trained
+  with PyTorch 2.14.1.
+
 ## 1.1.0 (2026-12-01)
 
 - Added 60,000-step training of cGAN-opt and, as a control for training length, of cGAN+W
