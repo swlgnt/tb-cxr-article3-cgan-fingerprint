@@ -1,0 +1,22 @@
+==============================================================================
+TITIK OPERASI TB DAN PROBE SIDIK JARI (analisis tambahan artikel 3)
+==============================================================================
+
+(1) Titik operasi kelas TB pada test set asli (rata-rata seed)
+  generator       uji         sens   spes    PPV  F1 TB    mF1  Nor->TB  nTB->TB
+  real (baseline) baseline   0.976  0.997  0.969  0.972  0.986    0.001    0.004
+  cgan_opt_60k    b          0.651  0.972  0.733  0.667  0.864    0.002    0.054
+  cgan_opt_60k    cas        0.881  0.957  0.649  0.738  0.880    0.010    0.077
+  cgan_w          b          0.519  0.999  0.972  0.671  0.873    0.000    0.003
+  cgan_w          cas        0.807  0.979  0.765  0.782  0.895    0.002    0.041
+  dcgan           b          0.325  0.999  0.977  0.475  0.803    0.000    0.001
+  Nor->TB / nTB->TB = fraksi citra Normal / non-TB ASLI yang diprediksi TB.
+
+(2) Probe sidik jari: model uji (b) (TB latih = sintetis) memprediksi citra yang tidak dilatihkan
+  Aturan (ditetapkan 17 Nov 2026): DIDUKUNG bila P(TB | Normal/non-TB sintetis) >= 0.50 dan >= 5 x P(TB | Normal/non-TB asli)
+  cgan_w (3 seed): Normal/non-TB SINTETIS -> TB 0.645 [0.614, 0.674] | ASLI -> TB 0.000 [0.000, 0.003] | rasio 2939.7x -> DIDUKUNG
+      TB sintetis tak terpakai -> TB 1.000 | TB asli -> TB 0.392
+  cgan_opt_60k (3 seed): Normal/non-TB SINTETIS -> TB 0.564 [0.533, 0.594] | ASLI -> TB 0.017 [0.011, 0.024] | rasio 33.8x -> DIDUKUNG
+      TB sintetis tak terpakai -> TB 0.997 | TB asli -> TB 0.407
+
+  Reproduksibilitas run ulang vs b_tstr.csv asli (selisih maksimum): TB recall 0.603, macro-F1 0.153

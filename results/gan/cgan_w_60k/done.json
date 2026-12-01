@@ -1,0 +1,50 @@
+{
+  "name": "cgan_w",
+  "variant_cfg": {
+    "loss": "wgan_gp",
+    "ssim": false,
+    "perc": false,
+    "loss_lr_g": 0.0001,
+    "loss_lr_d": 0.0001,
+    "loss_betas": [
+      0.0,
+      0.9
+    ],
+    "loss_n_critic": 5,
+    "loss_d_norm": "ln",
+    "loss_gp_lambda": 10.0
+  },
+  "ratio": "orig",
+  "seed": 2026,
+  "select_metric": "kid",
+  "max_frac_closer_p5": 0.1,
+  "n_evals": 60,
+  "n_evals_passing_guard": 60,
+  "steps": 60000,
+  "train_minutes": 6979.8,
+  "n_train_per_class": {
+    "Normal": 2660,
+    "Abnormal_nonTB": 2660,
+    "Abnormal_TB": 441
+  },
+  "G_params_M": 7.615809,
+  "D_params_M": 11.187777,
+  "git_commit": null,
+  "git_branch": null,
+  "git_tag": null,
+  "git_dirty": null,
+  "git_dirty_files": [],
+  "select_rule": "minority_constrained",
+  "select_tol": 0.1,
+  "select_target": "tb",
+  "best_step": 52000,
+  "best_kid_mean": 0.027305476027459363,
+  "best_fid_mean": 44.73194235226968,
+  "guard_failed": false,
+  "best_kid_normal": 0.025947862598175,
+  "best_kid_nontb": 0.03611657976016737,
+  "best_kid_tb": 0.01985198572403573,
+  "best_frac_closer_p5_normal": 0.026,
+  "best_frac_closer_p5_nontb": 0.036,
+  "best_frac_closer_p5_tb": 0.024
+}

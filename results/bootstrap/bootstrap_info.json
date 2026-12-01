@@ -10,7 +10,7 @@
     "cgan_opt"
   ],
   "n_fake_per_class": 2000,
-  "minutes": 1309.2,
+  "minutes": 5.7,
   "git_commit": null,
   "git_branch": null,
   "git_tag": null,

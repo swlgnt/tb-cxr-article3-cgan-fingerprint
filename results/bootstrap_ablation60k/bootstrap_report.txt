@@ -1,0 +1,20 @@
+IK 95% BOOTSTRAP KID (B = 1000), acuan = citra VALIDASI asli
+FID hanya nilai titik: FID bias ke atas bila sampel diambil ulang (duplikat menurunkan n efektif),
+sehingga IK persentil FID tidak sah (Chong & Forsyth, 2020). KID tak bias -> dipakai untuk inferensi.
+Hanya ketidakpastian sampel citra; variasi antar-pelatihan generator (1 seed) TIDAK tercakup.
+
+== Normal (n validasi = 380) ==
+  generator           FID        KID  IK 95%             
+  cgan_w             41.7     0.0300  [0.0263, 0.0336]
+  cgan_opt_60k       35.7     0.0213  [0.0181, 0.0246]
+
+== Abnormal_nonTB (n validasi = 380) ==
+  generator           FID        KID  IK 95%             
+  cgan_w             59.7     0.0361  [0.0320, 0.0404]
+  cgan_opt_60k       45.8     0.0198  [0.0165, 0.0237]
+
+== Abnormal_TB (n validasi = 63) ==
+  generator           FID        KID  IK 95%             
+  dcgan              77.3     0.0230  [0.0146, 0.0326]
+  cgan_w             79.8     0.0250  [0.0153, 0.0362]
+  cgan_opt_60k       75.0     0.0183  [0.0106, 0.0268]

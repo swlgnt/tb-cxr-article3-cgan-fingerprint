@@ -1,0 +1,16 @@
+{
+  "B": 1000,
+  "seed": 2026,
+  "generators": [
+    "dcgan",
+    "cgan_opt",
+    "cgan_opt_60k"
+  ],
+  "n_fake_per_class": 2000,
+  "minutes": 2.3,
+  "git_commit": null,
+  "git_branch": null,
+  "git_tag": null,
+  "git_dirty": null,
+  "git_dirty_files": []
+}

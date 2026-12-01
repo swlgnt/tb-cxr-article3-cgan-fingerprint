@@ -1,0 +1,45 @@
+============================================================================================
+METRIK TB BEBAS AMBANG (analisis tambahan artikel 3)
+============================================================================================
+
+(1) Ringkasan per generator x sumber: median [min-maks]
+  generator       sumber     n gagal?  AUC TB              sens@spes95         sens@spes99         sens bawaan         
+  real (baseline) baseline   3      0  1.000 [1.00-1.00]   1.000 [1.00-1.00]   1.000 [1.00-1.00]   0.984 [0.95-0.99]   
+  cgan_opt_60k    b          3      0  0.954 [0.91-0.96]   0.810 [0.62-0.83]   0.611 [0.52-0.69]   0.683 [0.54-0.73]   
+  cgan_opt_60k    b_rerun    3      1  0.950 [0.72-0.95]   0.770 [0.10-0.78]   0.643 [0.05-0.66]   0.508 [0.08-0.63]   
+  cgan_opt_60k    cas        3      0  0.981 [0.97-0.99]   0.881 [0.87-0.92]   0.698 [0.65-0.71]   0.929 [0.78-0.94]   
+  cgan_w          b          3      0  0.964 [0.96-0.98]   0.881 [0.87-0.94]   0.762 [0.71-0.79]   0.563 [0.40-0.60]   
+  cgan_w          b_rerun    3      0  0.977 [0.97-0.98]   0.905 [0.84-0.91]   0.770 [0.74-0.86]   0.389 [0.32-0.47]   
+  cgan_w          cas        3      0  0.984 [0.97-0.99]   0.889 [0.80-0.93]   0.762 [0.71-0.77]   0.802 [0.75-0.87]   
+  dcgan           b          3      0  0.980 [0.97-0.98]   0.897 [0.84-0.90]   0.690 [0.69-0.74]   0.286 [0.20-0.49]   
+  cgan_opt_60k    b_all      6      1  0.951 [0.72-0.96]   0.774 [0.10-0.83]   0.627 [0.05-0.69]   0.587 [0.08-0.73]   
+  cgan_w          b_all      6      0  0.971 [0.96-0.98]   0.893 [0.84-0.94]   0.766 [0.71-0.86]   0.433 [0.32-0.60]   
+
+  gagal? = jumlah run dengan AUC TB < 0.85 (deskriptif; tidak dikeluarkan).
+  b_all = gabungan uji (b) asli + run ulang probe (seed sama, realisasi pelatihan berbeda).
+
+(2) Per run
+  real (baseline) baseline s42   AUC 1.000 | sens@95 1.000 sens@99 1.000 | bawaan sens 0.992 spes 0.997 | mF1 0.988
+  real (baseline) baseline s43   AUC 1.000 | sens@95 1.000 sens@99 1.000 | bawaan sens 0.952 spes 0.997 | mF1 0.978
+  real (baseline) baseline s44   AUC 1.000 | sens@95 1.000 sens@99 1.000 | bawaan sens 0.984 spes 0.999 | mF1 0.991
+  cgan_opt_60k    b        s42   AUC 0.963 | sens@95 0.825 sens@99 0.611 | bawaan sens 0.540 spes 0.996 | mF1 0.871
+  cgan_opt_60k    b        s43   AUC 0.909 | sens@95 0.619 sens@99 0.516 | bawaan sens 0.683 spes 0.933 | mF1 0.813
+  cgan_opt_60k    b        s44   AUC 0.954 | sens@95 0.810 sens@99 0.690 | bawaan sens 0.730 spes 0.987 | mF1 0.907
+  cgan_opt_60k    b_rerun  s42   AUC 0.950 | sens@95 0.778 sens@99 0.643 | bawaan sens 0.508 spes 0.996 | mF1 0.865
+  cgan_opt_60k    b_rerun  s43   AUC 0.716 | sens@95 0.103 sens@99 0.048 | bawaan sens 0.079 spes 0.963 | mF1 0.661  <- AUC < 0,85
+  cgan_opt_60k    b_rerun  s44   AUC 0.951 | sens@95 0.770 sens@99 0.659 | bawaan sens 0.635 spes 0.992 | mF1 0.891
+  cgan_opt_60k    cas      s42   AUC 0.981 | sens@95 0.881 sens@99 0.651 | bawaan sens 0.929 spes 0.944 | mF1 0.870
+  cgan_opt_60k    cas      s43   AUC 0.987 | sens@95 0.921 sens@99 0.698 | bawaan sens 0.937 spes 0.943 | mF1 0.876
+  cgan_opt_60k    cas      s44   AUC 0.973 | sens@95 0.865 sens@99 0.706 | bawaan sens 0.778 spes 0.983 | mF1 0.894
+  cgan_w          b        s42   AUC 0.957 | sens@95 0.881 sens@99 0.786 | bawaan sens 0.595 spes 0.997 | mF1 0.896
+  cgan_w          b        s43   AUC 0.983 | sens@95 0.937 sens@99 0.762 | bawaan sens 0.397 spes 0.999 | mF1 0.834
+  cgan_w          b        s44   AUC 0.964 | sens@95 0.873 sens@99 0.714 | bawaan sens 0.563 spes 0.999 | mF1 0.890
+  cgan_w          b_rerun  s42   AUC 0.977 | sens@95 0.905 sens@99 0.770 | bawaan sens 0.468 spes 0.999 | mF1 0.860
+  cgan_w          b_rerun  s43   AUC 0.981 | sens@95 0.913 sens@99 0.857 | bawaan sens 0.389 spes 1.000 | mF1 0.835
+  cgan_w          b_rerun  s44   AUC 0.965 | sens@95 0.841 sens@99 0.738 | bawaan sens 0.317 spes 1.000 | mF1 0.807
+  cgan_w          cas      s42   AUC 0.966 | sens@95 0.802 sens@99 0.714 | bawaan sens 0.746 spes 0.987 | mF1 0.891
+  cgan_w          cas      s43   AUC 0.984 | sens@95 0.889 sens@99 0.770 | bawaan sens 0.802 spes 0.980 | mF1 0.899
+  cgan_w          cas      s44   AUC 0.987 | sens@95 0.929 sens@99 0.762 | bawaan sens 0.873 spes 0.970 | mF1 0.896
+  dcgan           b        s42   AUC 0.967 | sens@95 0.841 sens@99 0.690 | bawaan sens 0.198 spes 0.999 | mF1 0.751
+  dcgan           b        s43   AUC 0.984 | sens@95 0.897 sens@99 0.738 | bawaan sens 0.492 spes 0.999 | mF1 0.864
+  dcgan           b        s44   AUC 0.980 | sens@95 0.905 sens@99 0.690 | bawaan sens 0.286 spes 1.000 | mF1 0.794

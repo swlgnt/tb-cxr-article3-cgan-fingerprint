@@ -2,7 +2,9 @@ cff-version: 1.2.0
 message: "If you use this code or these results, please cite it as below."
 title: "Wasserstein and perceptual losses in a class-conditional generative adversarial network for three-class chest radiograph synthesis: image quality, training utility, and generator fingerprints: code and results"
 type: software
-version: "1.0.0"
+version: "1.1.0"
+date-released: 2026-12-01
+repository-code: https://github.com/swlgnt/tb-cxr-article3-cgan-fingerprint
 license: MIT
 authors:
   - family-names: Swalaganata
@@ -16,3 +18,4 @@ authors:
   - family-names: Hendradi
     given-names: Rimuljo
     affiliation: "Information Systems Department, Faculty of Science and Technology, Universitas Airlangga"
+    email: rimuljohendradi@fst.unair.ac.id

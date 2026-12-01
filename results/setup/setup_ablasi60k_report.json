@@ -1,0 +1,54 @@
+{
+  "source_work": "<local>",
+  "work_dir": "<local>",
+  "data": {
+    "copied": 8,
+    "already_present": 0
+  },
+  "splits": {
+    "copied": 8,
+    "already_present": 0
+  },
+  "baseline_runs": {
+    "n_runs": 20,
+    "n_best_pt": 20,
+    "ratios": [
+      "orig"
+    ]
+  },
+  "references": {
+    "dcgan": {
+      "gan": {
+        "copied": 47,
+        "already_present": 0
+      },
+      "synthetic": {
+        "copied": 2228,
+        "already_present": 0
+      },
+      "diagnostics/synthetic_checks": {
+        "copied": 20,
+        "already_present": 0
+      },
+      "diagnostics/fingerprint_probe": "tidak ada"
+    },
+    "cgan_opt_60k": {
+      "gan": {
+        "copied": 67,
+        "already_present": 0
+      },
+      "synthetic": {
+        "copied": 7992,
+        "already_present": 0
+      },
+      "diagnostics/synthetic_checks": {
+        "copied": 35,
+        "already_present": 0
+      },
+      "diagnostics/fingerprint_probe": {
+        "copied": 15,
+        "already_present": 0
+      }
+    }
+  }
+}

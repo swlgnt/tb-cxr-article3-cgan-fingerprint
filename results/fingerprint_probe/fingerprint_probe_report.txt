@@ -1,0 +1,32 @@
+==============================================================================
+TITIK OPERASI TB DAN PROBE SIDIK JARI (analisis tambahan artikel 3)
+==============================================================================
+
+(1) Titik operasi kelas TB pada test set asli (rata-rata seed)
+  generator       uji         sens   spes    PPV  F1 TB    mF1  Nor->TB  nTB->TB
+  real (baseline) baseline   0.976  0.997  0.969  0.972  0.986    0.001    0.004
+  dcgan           b          0.325  0.999  0.977  0.475  0.803    0.000    0.001
+  cgan            b          0.108  1.000  0.990  0.179  0.698    0.000    0.000
+  cgan            cas        0.944  0.550  0.159  0.269  0.501    0.683    0.217
+  cgan_w          b          0.532  0.996  0.921  0.666  0.869    0.003    0.005
+  cgan_w          cas        0.886  0.966  0.706  0.777  0.892    0.015    0.053
+  cgan_w_ssim     b          0.349  0.998  0.962  0.485  0.795    0.000    0.004
+  cgan_w_ssim     cas        0.754  0.981  0.795  0.759  0.864    0.001    0.037
+  cgan_w_perc     b          0.386  1.000  1.000  0.553  0.830    0.000    0.000
+  cgan_w_perc     cas        0.783  0.968  0.679  0.723  0.869    0.001    0.064
+  cgan_opt        b          0.426  0.996  0.885  0.572  0.836    0.002    0.007
+  cgan_opt        cas        0.772  0.949  0.579  0.653  0.846    0.007    0.095
+  cgan_opt_60k    b          0.651  0.972  0.733  0.667  0.864    0.002    0.054
+  cgan_opt_60k    cas        0.881  0.957  0.649  0.738  0.880    0.010    0.077
+  Nor->TB / nTB->TB = fraksi citra Normal / non-TB ASLI yang diprediksi TB.
+
+(2) Probe sidik jari: model uji (b) (TB latih = sintetis) memprediksi citra yang tidak dilatihkan
+  Aturan (ditetapkan 17 Nov 2026): DIDUKUNG bila P(TB | Normal/non-TB sintetis) >= 0.50 dan >= 5 x P(TB | Normal/non-TB asli)
+  cgan_opt (3 seed): Normal/non-TB SINTETIS -> TB 0.597 [0.566, 0.627] | ASLI -> TB 0.009 [0.005, 0.015] | rasio 66.4x -> DIDUKUNG
+      TB sintetis tak terpakai -> TB 0.999 | TB asli -> TB 0.550
+  cgan_w (3 seed): Normal/non-TB SINTETIS -> TB 0.724 [0.696, 0.751] | ASLI -> TB 0.024 [0.018, 0.033] | rasio 29.8x -> DIDUKUNG
+      TB sintetis tak terpakai -> TB 1.000 | TB asli -> TB 0.624
+  cgan_opt_60k (3 seed): Normal/non-TB SINTETIS -> TB 0.564 [0.533, 0.594] | ASLI -> TB 0.016 [0.011, 0.024] | rasio 34.3x -> DIDUKUNG
+      TB sintetis tak terpakai -> TB 0.997 | TB asli -> TB 0.407
+
+  Reproduksibilitas run ulang vs b_tstr.csv asli (selisih maksimum): TB recall 0.603, macro-F1 0.153

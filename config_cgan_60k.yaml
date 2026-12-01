@@ -1,0 +1,36 @@
+# =============================================================================
+#  ARTIKEL 3 - CGAN TEROPTIMASI, MODEL FINAL (cgan_opt_60k)  -- v1.2, 16 Nov 2026
+#
+#  Mewarisi config_cgan.yaml. Varian ablasi (cgan, cgan_w, cgan_w_ssim, cgan_w_perc, cgan_opt) TIDAK
+#  dilatih ulang dan hasilnya (40.000 step, aturan pemilihan rata-rata KID) tetap dilaporkan apa adanya.
+#  Folder kerja sama (work_cgan) karena varian baru punya folder sendiri: work_cgan/gan/cgan_opt_60k/.
+#
+#  DITETAPKAN SEBELUM pelatihan cgan_opt_60k dimulai (jangan diubah setelahnya):
+#   * pelatihan diperpanjang ke 60.000 step: pada cgan_opt 40k, checkpoint terpilih jatuh di step terakhir
+#     (40k) dan KID kelas TB berosilasi antar-evaluasi (terbaik 0,0214 di 34k, tidak tersimpan);
+#   * evaluasi tiap 1.000 step dan bobot EMA disimpan setiap evaluasi (mulai 20.000 step);
+#   * aturan pemilihan v1.2 (minority_constrained): KID kelas TB terkecil di antara checkpoint yang lolos
+#     penjaga memorisasi di SEMUA kelas, dengan rata-rata KID 3 kelas <= 1,10 x rata-rata KID terkecil.
+#     Alasan: (1) tahap 2 hanya menambahkan citra TB sintetis (dose_classes bawaan = kelas minoritas);
+#     (2) DCGAN artikel 1 dipilih berdasarkan kualitas TB, sehingga perbandingan TB lebih setara;
+#     (3) batas rata-rata KID menjaga kelas Normal dan non-TB untuk uji cas dan Visual Turing test.
+#   * angka kualitas yang dilaporkan tetap dari sampel BARU (16_quality_cgan.py, 2.000 citra/kelas)
+#     dan bootstrap (19), bukan dari nilai evaluasi saat memilih (hindari bias pemilihan minimum).
+# =============================================================================
+_base_: config_cgan.yaml
+# Dijalankan dengan 14b_train_cgan_v12.py (14_train_cgan.py tidak mengenal kunci v1.2 di bawah).
+
+gan:
+  steps: 60000
+  eval_every: 1000
+  ckpt_every: 1000
+
+cgan:
+  variants:
+    cgan_opt_60k: {loss: wgan_gp, ssim: true, perc: true}   # identik dengan cgan_opt
+  run_variants: [cgan_opt_60k]
+  select_rule: minority_constrained
+  select_tol: 0.10
+  save_eval_ckpts: true
+  save_eval_ckpts_from: 20000         # ~41 file x ~30 MB = ~1,3 GB
+  keep_last: true                     # last.pt disimpan agar bisa diperpanjang lagi bila perlu

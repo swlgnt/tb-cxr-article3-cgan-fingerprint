@@ -1,0 +1,11 @@
+{
+  "part": "probe",
+  "generators": [
+    "cgan_w",
+    "cgan_opt_60k"
+  ],
+  "rule_abs": 0.5,
+  "rule_fold": 5.0,
+  "probe_n_per_class": 500,
+  "probe_seed": 3031
+}

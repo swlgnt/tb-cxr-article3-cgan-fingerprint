@@ -1,0 +1,46 @@
+PEMERIKSAAN CITRA SINTETIS (artikel 3)  generator=cgan_opt_60k  rasio=orig
+
+==============================================================================
+(a) 20 juri baseline artikel 1 memprediksi citra sintetis per kelas  [BAIK >= 0.70, BURUK < 0.50; juri sah bila mengenali >= 0.80 validasi asli]
+==============================================================================
+  Normal           dikenali sebagai kelasnya: 0.997 (validasi asli 0.994; 20 juri sah)  -> BAIK
+                   diprediksi: Normal 0.997, Abnormal_nonTB 0.000, Abnormal_TB 0.002
+  Abnormal_nonTB   dikenali sebagai kelasnya: 0.993 (validasi asli 0.997; 20 juri sah)  -> BAIK
+                   diprediksi: Normal 0.003, Abnormal_nonTB 0.993, Abnormal_TB 0.004
+  Abnormal_TB      dikenali sebagai kelasnya: 0.972 (validasi asli 0.978; 20 juri sah)  -> BAIK
+                   diprediksi: Normal 0.016, Abnormal_nonTB 0.012, Abnormal_TB 0.972
+  Rincian: a_matrix.csv; visual: fig_a_<kelas>.png
+
+==============================================================================
+(b) TB asli diganti TB sintetis, uji pada data asli  [BAIK >= 0.80, BURUK < 0.50 x TB recall baseline]
+==============================================================================
+  resnet50, seed [42, 43, 44]
+  macro-F1 0.864 vs asli 0.986 | TB recall 0.651 vs 0.976 | TB AUC 0.942 vs 1.000
+  relatif (tb_recall): 0.67  -> MERAGUKAN
+
+==============================================================================
+(cas) SEMUA kelas diganti sintetis, uji pada data asli  [BAIK >= 0.80, BURUK < 0.50 x macro-F1 baseline]
+==============================================================================
+  resnet50, seed [42, 43, 44]
+  macro-F1 0.880 vs asli 0.986 | TB recall 0.881 vs 0.976 | TB AUC 0.980 vs 1.000
+  relatif (macro_f1): 0.89  -> BAIK
+
+==============================================================================
+(c) Sidik jari asli vs sintetis (5-fold CV)  [KUAT >= 0.90; tebakan = 0.50]
+    raw = asli dari cache (= artikel 2); matched = asli dirender 256 px seperti input GAN
+==============================================================================
+  Abnormal_TB      raw      maks 0.934 -> KUAT   (citra 0.93, statistik 0.87, tepi 0.84, citra 0.83)
+  Abnormal_TB      matched  maks 0.935 -> KUAT   (citra 0.94, statistik 0.89, tepi 0.84, citra 0.82)
+  Abnormal_nonTB   raw      maks 0.974 -> KUAT   (citra 0.97, statistik 0.85, citra 0.85, tepi 0.78)
+  Abnormal_nonTB   matched  maks 0.974 -> KUAT   (citra 0.97, citra 0.85, statistik 0.83, tepi 0.77)
+  Normal           raw      maks 0.984 -> KUAT   (citra 0.98, citra 0.89, statistik 0.86, tepi 0.80)
+  Normal           matched  maks 0.983 -> KUAT   (citra 0.98, citra 0.88, statistik 0.85, tepi 0.79)
+
+==============================================================================
+KEPUTUSAN untuk kelas TB (aturan artikel 2, disepakati sebelum hasil)
+==============================================================================
+  TIDAK KONKLUSIF: (a) dan (b) tidak sejalan / di zona meragukan.
+  [!] Sidik jari KUAT bahkan setelah jalur pemrosesan disamakan (matched): generator meninggalkan ciri
+      teknis; model bisa belajar 'sintetis = kelas tertentu'. Tulis sebagai keterbatasan.
+  Catatan: juri (a) bisa saja memakai shortcut (lihat 08_leakage_diagnostics.py); (a) adalah indikator,
+  bukan bukti klinis, dan tidak menggantikan penilaian radiolog (Visual Turing test, tahap berikutnya).

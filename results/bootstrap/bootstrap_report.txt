@@ -1,36 +1,35 @@
-IK 95% BOOTSTRAP (B = 1000), acuan = citra VALIDASI asli
+IK 95% BOOTSTRAP KID (B = 1000), acuan = citra VALIDASI asli
+FID hanya nilai titik: FID bias ke atas bila sampel diambil ulang (duplikat menurunkan n efektif),
+sehingga IK persentil FID tidak sah (Chong & Forsyth, 2020). KID tak bias -> dipakai untuk inferensi.
 Hanya ketidakpastian sampel citra; variasi antar-pelatihan generator (1 seed) TIDAK tercakup.
 
 == Normal (n validasi = 380) ==
-  generator           FID  IK 95%                 KID  IK 95%             
-  cgan               77.3  [ 77.8,  83.8]      0.0788  [0.0736, 0.0844]
-  cgan_w             53.9  [ 57.4,  63.5]      0.0538  [0.0487, 0.0589]
-  cgan_w_ssim        62.2  [ 65.3,  72.3]      0.0695  [0.0634, 0.0757]
-  cgan_w_perc        48.0  [ 52.4,  57.7]      0.0387  [0.0344, 0.0436]
-  cgan_opt           43.8  [ 48.1,  53.3]      0.0370  [0.0327, 0.0414]
+  generator           FID        KID  IK 95%             
+  cgan               77.3     0.0788  [0.0736, 0.0844]
+  cgan_w             53.9     0.0538  [0.0487, 0.0589]
+  cgan_w_ssim        62.2     0.0695  [0.0634, 0.0757]
+  cgan_w_perc        48.0     0.0387  [0.0344, 0.0436]
+  cgan_opt           43.8     0.0370  [0.0327, 0.0414]
   Selisih vs cgan_opt (negatif = cgan_opt lebih baik; * = IK tidak memuat 0 dan p_holm < 0,05):
-    FID: vs cgan -33.5 [-32.5, -27.9]*; vs cgan_w -10.1 [-11.2, -8.0]*; vs cgan_w_ssim -18.4 [-20.3, -16.0]*; vs cgan_w_perc -4.2 [-5.6, -2.5]*
     KID: vs cgan -0.0419 [-0.0459, -0.0382]*; vs cgan_w -0.0168 [-0.0195, -0.0139]*; vs cgan_w_ssim -0.0325 [-0.0363, -0.0288]*; vs cgan_w_perc -0.0017 [-0.0044, +0.0009]
 
 == Abnormal_nonTB (n validasi = 380) ==
-  generator           FID  IK 95%                 KID  IK 95%             
-  cgan               84.7  [ 87.4,  96.7]      0.0659  [0.0595, 0.0723]
-  cgan_w             60.3  [ 66.2,  74.2]      0.0351  [0.0303, 0.0395]
-  cgan_w_ssim        67.6  [ 73.4,  81.7]      0.0465  [0.0416, 0.0515]
-  cgan_w_perc        60.6  [ 67.0,  74.0]      0.0375  [0.0334, 0.0419]
-  cgan_opt           50.2  [ 57.0,  63.9]      0.0271  [0.0230, 0.0312]
+  generator           FID        KID  IK 95%             
+  cgan               84.7     0.0659  [0.0595, 0.0723]
+  cgan_w             60.3     0.0351  [0.0303, 0.0395]
+  cgan_w_ssim        67.6     0.0465  [0.0416, 0.0515]
+  cgan_w_perc        60.6     0.0375  [0.0334, 0.0419]
+  cgan_opt           50.2     0.0271  [0.0230, 0.0312]
   Selisih vs cgan_opt (negatif = cgan_opt lebih baik; * = IK tidak memuat 0 dan p_holm < 0,05):
-    FID: vs cgan -34.5 [-34.0, -29.2]*; vs cgan_w -10.0 [-11.6, -8.0]*; vs cgan_w_ssim -17.3 [-19.1, -15.1]*; vs cgan_w_perc -10.3 [-11.6, -8.4]*
     KID: vs cgan -0.0387 [-0.0430, -0.0349]*; vs cgan_w -0.0079 [-0.0109, -0.0050]*; vs cgan_w_ssim -0.0194 [-0.0225, -0.0164]*; vs cgan_w_perc -0.0104 [-0.0129, -0.0080]*
 
 == Abnormal_TB (n validasi = 63) ==
-  generator           FID  IK 95%                 KID  IK 95%             
-  dcgan              77.3  [ 86.5,  98.2]      0.0230  [0.0153, 0.0326]
-  cgan               84.7  [ 91.5, 103.3]      0.0349  [0.0250, 0.0468]
-  cgan_w             79.7  [ 89.4, 101.8]      0.0259  [0.0168, 0.0369]
-  cgan_w_ssim        94.6  [103.3, 117.6]      0.0489  [0.0364, 0.0645]
-  cgan_w_perc        82.6  [ 92.1, 103.3]      0.0301  [0.0206, 0.0412]
-  cgan_opt           79.1  [ 89.1, 101.3]      0.0251  [0.0157, 0.0362]
+  generator           FID        KID  IK 95%             
+  dcgan              77.3     0.0230  [0.0153, 0.0326]
+  cgan               84.7     0.0349  [0.0250, 0.0468]
+  cgan_w             79.7     0.0259  [0.0168, 0.0369]
+  cgan_w_ssim        94.6     0.0489  [0.0364, 0.0645]
+  cgan_w_perc        82.6     0.0301  [0.0206, 0.0412]
+  cgan_opt           79.1     0.0251  [0.0157, 0.0362]
   Selisih vs cgan_opt (negatif = cgan_opt lebih baik; * = IK tidak memuat 0 dan p_holm < 0,05):
-    FID: vs dcgan +1.7 [-1.4, +6.9]; vs cgan -5.6 [-6.3, +1.8]; vs cgan_w -0.6 [-3.1, +2.2]; vs cgan_w_ssim -15.5 [-19.5, -10.9]*; vs cgan_w_perc -3.6 [-5.6, -0.1]
     KID: vs dcgan +0.0021 [-0.0047, +0.0087]; vs cgan -0.0099 [-0.0154, -0.0041]*; vs cgan_w -0.0008 [-0.0046, +0.0029]; vs cgan_w_ssim -0.0239 [-0.0307, -0.0168]*; vs cgan_w_perc -0.0051 [-0.0089, -0.0011]

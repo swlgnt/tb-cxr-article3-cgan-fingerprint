@@ -1,0 +1,27 @@
+# =============================================================================
+#  ARTIKEL 3 - cgan_w DENGAN ANGGARAN 60.000 STEP (opsi B', disetujui 24 Nov 2026)
+#
+#  Alasan: cgan_opt_60k jauh lebih baik daripada cgan_opt 40k (KID semua kelas turun; uji b TB recall
+#  0,43 -> 0,65). Pembanding terkuat pada 40k, cgan_w (Wasserstein tanpa SSIM/perceptual; terbaik di uji b
+#  dan cas), dilatih ulang dengan pengaturan pelatihan yang SAMA dengan cgan_opt_60k (60.000 step, evaluasi
+#  tiap 1.000 step, aturan pemilihan v1.2), untuk menguji apakah keunggulan cgan_opt_60k hanya karena
+#  pelatihan lebih lama. Ablasi penuh 60k (cgan, cgan_w_ssim, cgan_w_perc) tidak dijalankan: ±2,5 minggu GPU
+#  (evaluasi ±43 menit x 60). Ablasi 40k tetap dilaporkan dengan anggaran setara. Pada cgan_opt_60k, aturan lama (rata-rata KID) dan v1.2 memilih checkpoint yang sama
+#  (step 51.000).
+#
+#  Folder hasil TERPISAH: work_cgan60/ (disiapkan 21_setup_ablasi60k.py). Ablasi 40k di work_cgan/ tidak
+#  berubah. cgan_opt_60k TIDAK dilatih ulang: hasilnya disalin dari work_cgan/ sebagai pembanding.
+#  Dijalankan dengan 14b_train_cgan_v12.py (14_train_cgan.py tidak mengenal kunci v1.2).
+# =============================================================================
+_base_: config_cgan_60k.yaml
+
+paths:
+  work_dir: ./work_cgan60
+  cache_dir: ./work_cgan/data/cache   # cache citra dipakai bersama (hanya dibaca); path di indeks tetap ke sini
+
+ablasi60k:
+  source_work: ./work_cgan
+  reference_generators: [dcgan, cgan_opt_60k]
+
+cgan:
+  run_variants: [cgan_w]

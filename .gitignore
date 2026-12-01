@@ -1,5 +1,6 @@
 # rilis publik: data, bobot model, citra sintetis dan prediksi per citra tidak pernah masuk repositori
 data/
+*_staging/
 work*/
 transfer_artikel3/
 _quick_test*/

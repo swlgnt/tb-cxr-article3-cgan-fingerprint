@@ -1,0 +1,49 @@
+cls,version,features,model,n_per_group,cv_acc,cv_auc
+Normal,raw,statistik intensitas global,logistic,500,0.707,0.776276
+Normal,raw,statistik intensitas global,gboost,500,0.86,0.932376
+Normal,raw,citra 16x16,logistic,500,0.885,0.9447920000000001
+Normal,raw,citra 16x16,gboost,500,0.833,0.910728
+Normal,raw,citra 32x32,logistic,500,0.984,0.997288
+Normal,raw,citra 32x32,gboost,500,0.93,0.9824240000000001
+Normal,raw,tepi citra saja (tengah ditutup),logistic,500,0.792,0.8557400000000002
+Normal,raw,tepi citra saja (tengah ditutup),gboost,500,0.795,0.877624
+Normal,matched,statistik intensitas global,logistic,500,0.681,0.739808
+Normal,matched,statistik intensitas global,gboost,500,0.85,0.93198
+Normal,matched,citra 16x16,logistic,500,0.883,0.944704
+Normal,matched,citra 16x16,gboost,500,0.833,0.9121679999999999
+Normal,matched,citra 32x32,logistic,500,0.983,0.9972639999999999
+Normal,matched,citra 32x32,gboost,500,0.932,0.982152
+Normal,matched,tepi citra saja (tengah ditutup),logistic,500,0.789,0.854556
+Normal,matched,tepi citra saja (tengah ditutup),gboost,500,0.787,0.8726879999999999
+Abnormal_nonTB,raw,statistik intensitas global,logistic,500,0.722,0.774568
+Abnormal_nonTB,raw,statistik intensitas global,gboost,500,0.852,0.9260280000000001
+Abnormal_nonTB,raw,citra 16x16,logistic,500,0.848,0.923912
+Abnormal_nonTB,raw,citra 16x16,gboost,500,0.782,0.873708
+Abnormal_nonTB,raw,citra 32x32,logistic,500,0.974,0.9961880000000001
+Abnormal_nonTB,raw,citra 32x32,gboost,500,0.913,0.9739639999999999
+Abnormal_nonTB,raw,tepi citra saja (tengah ditutup),logistic,500,0.764,0.832432
+Abnormal_nonTB,raw,tepi citra saja (tengah ditutup),gboost,500,0.777,0.866364
+Abnormal_nonTB,matched,statistik intensitas global,logistic,500,0.649,0.6944720000000001
+Abnormal_nonTB,matched,statistik intensitas global,gboost,500,0.835,0.9237479999999999
+Abnormal_nonTB,matched,citra 16x16,logistic,500,0.85,0.923648
+Abnormal_nonTB,matched,citra 16x16,gboost,500,0.779,0.8716760000000001
+Abnormal_nonTB,matched,citra 32x32,logistic,500,0.974,0.99604
+Abnormal_nonTB,matched,citra 32x32,gboost,500,0.906,0.974216
+Abnormal_nonTB,matched,tepi citra saja (tengah ditutup),logistic,500,0.77,0.8310280000000001
+Abnormal_nonTB,matched,tepi citra saja (tengah ditutup),gboost,500,0.774,0.8641960000000001
+Abnormal_TB,raw,statistik intensitas global,logistic,441,0.6950113378684807,0.7629331399982517
+Abnormal_TB,raw,statistik intensitas global,gboost,441,0.8741496598639455,0.9452337246311979
+Abnormal_TB,raw,citra 16x16,logistic,441,0.8140589569160998,0.8931977931006114
+Abnormal_TB,raw,citra 16x16,gboost,441,0.8253968253968254,0.9052863775895847
+Abnormal_TB,raw,citra 32x32,logistic,441,0.9342403628117913,0.9816897280454132
+Abnormal_TB,raw,citra 32x32,gboost,441,0.9160997732426304,0.9706500892117996
+Abnormal_TB,raw,tepi citra saja (tengah ditutup),logistic,441,0.6938775510204082,0.7468698741779403
+Abnormal_TB,raw,tepi citra saja (tengah ditutup),gboost,441,0.8356009070294784,0.9188558265331832
+Abnormal_TB,matched,statistik intensitas global,logistic,441,0.7029478458049887,0.7724353535820979
+Abnormal_TB,matched,statistik intensitas global,gboost,441,0.8934240362811792,0.9585357952704892
+Abnormal_TB,matched,citra 16x16,logistic,441,0.8140589569160998,0.8932029349910788
+Abnormal_TB,matched,citra 16x16,gboost,441,0.8219954648526077,0.9043402697435738
+Abnormal_TB,matched,citra 32x32,logistic,441,0.935374149659864,0.9812835186984846
+Abnormal_TB,matched,citra 32x32,gboost,441,0.9126984126984127,0.9729587980316843
+Abnormal_TB,matched,tepi citra saja (tengah ditutup),logistic,441,0.6893424036281179,0.7428900509561345
+Abnormal_TB,matched,tepi citra saja (tengah ditutup),gboost,441,0.8367346938775511,0.9163620096564702
