@@ -9,8 +9,8 @@
   `results/fingerprint_features*/`; `run_revisi5_artikel3.bat` runs them.
 - Fig. 4 updated (`22e_figure4_v4.py`): seed medians in panel (b), as in Table 4; dashed lines for the
   pre-specified thresholds (0.80 and 0.50 times the baseline) in panels (a) and (c). Caption updated.
-- README: software versions now state that the baseline and judge classifiers of the previous study were trained
-  with PyTorch 2.14.1.
+- README: new title (manuscript revision 6); software versions now state that the baseline and judge classifiers
+  of the previous study were trained with PyTorch 2.14.1; GPU memory corrected to 6 GB (was 8 GB).
 
 ## 1.1.0 (2026-12-01)
 

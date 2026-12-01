@@ -1,4 +1,4 @@
-# Wasserstein and perceptual losses in a class-conditional generative adversarial network for three-class chest radiograph synthesis: image quality, training utility, and generator fingerprints
+# Synthetic chest radiographs for CNN-based tuberculosis classification retain generator fingerprints after class-conditional GAN optimization
 
 Code, data splits, per-generator results and manuscript figures for the study of the same title
 (Swalaganata, Astuti & Hendradi; manuscript in preparation for journal submission).
@@ -53,7 +53,7 @@ reasonable request.
 
 ## Reproducing
 
-1. Python 3.12, PyTorch 2.15.0 with CUDA 13.4 (one NVIDIA GeForce RTX 3050, 8 GB); the real-data baseline and judge classifiers from the previous study were trained with PyTorch 2.14.1 (CUDA 13.2); install PyTorch for your CUDA version, then `pip install -r requirements.txt`.
+1. Python 3.12, PyTorch 2.15.0 with CUDA 13.4 (one NVIDIA GeForce RTX 3050, 6 GB); the real-data baseline and judge classifiers from the previous study were trained with PyTorch 2.14.1 (CUDA 13.2); install PyTorch for your CUDA version, then `pip install -r requirements.txt`.
 2. Place TBX11K under `data/TBX11K` (see `paths` in `config.yaml`).
 3. Previous-study components (splits, TB-only DCGAN, 20 baseline classifiers used as judges in check a):
    `01_prepare_data.py`, `02_make_splits.py`, `02b_train_gan.py`, `02c_generate_synthetic.py`,
