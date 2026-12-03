@@ -2,7 +2,7 @@
 
 Code, data splits, per-generator results and manuscript figures for the study of the same title
 (Swalaganata, Astuti & Hendradi; manuscript in preparation for journal submission).
-Version 1.2.1 (2026-12-01); see `CHANGELOG.md`.
+Version 1.2.2 (2026-12-03); see `CHANGELOG.md`.
 
 The study trains five class-conditional GAN variants on one DCGAN backbone for three-class chest radiograph
 synthesis (Normal, non-TB abnormal, TB) on TBX11K, adding one loss term at a time (Wasserstein loss with
@@ -15,7 +15,8 @@ memorization, diversity) and by four checks with thresholds fixed in advance: (a
 and (c) real-versus-synthetic separability. Analyses added after the first results: threshold-free TB
 metrics (TB AUC, TB sensitivity at fixed specificity, with thresholds set on the test or on the validation
 images), a fingerprint probe (do classifiers trained with synthetic TB images label synthetic Normal and non-TB
-abnormal images as TB?), a cross-generator version of the probe, and a breakdown of check (c) by feature set.
+abnormal images as TB?), a cross-generator version of the probe, a breakdown of check (c) by feature set, and bootstrap intervals over
+images for the probe (Table 5).
 
 ## Contents
 
@@ -36,6 +37,7 @@ abnormal images as TB?), a cross-generator version of the probe, and a breakdown
 | `results/synthetic_checks/` | Checks (a), (b), (cas) and (c) per generator, with the pre-specified decision |
 | `results/fingerprint_probe/` | Fingerprint probe, TB operating points, threshold-free TB metrics and TB sensitivity with validation thresholds (`tb_val_threshold*`), per run and summary |
 | `results/fingerprint_probe/cross_generator/` | Cross-generator probe: probe classifiers of each generator labeling synthetic Normal and non-TB abnormal images of every conditional generator |
+| `results/fingerprint_probe/cluster_bootstrap/` | Table 5 intervals from a bootstrap over images (`probe_cluster_ci.csv`, report, caption in `table5_caption.md`) and the per-image probe predictions they come from (`probe_per_image.csv`: TBX11K image ID or synthetic image name, probe classifier, seed, predicted TB yes/no). Predictions come from a second inference run; one real image of cGAN-opt (60k), seed 43, differs from `probe_summary.csv` (GPU non-determinism), so the manuscript uses these files |
 | `results/fingerprint_features*/` | Check (c) broken down by feature set (intensity statistics, 16 × 16 and 32 × 32 thumbnails, border) |
 | `results/fingerprint_probe_ablation60k/` | Same for cGAN+W (60k) (`cgan_w` in these files is the 60,000-step model) |
 | `results/setup/` | Setup reports of the two work folders |
@@ -48,7 +50,8 @@ Code comments and console messages are partly in Indonesian.
 
 TBX11K is publicly available from its authors (Liu et al., CVPR 2020) and is not redistributed here;
 `splits/` lists the image IDs used. Synthetic images, trained generator weights and per-image classifier
-predictions are not included because of their size and are available from the corresponding author upon
+predictions (except those of the fingerprint probe, see above) are not included because of their size and are
+available from the corresponding author upon
 reasonable request.
 
 ## Reproducing
@@ -71,7 +74,11 @@ reasonable request.
    by feature set), each with both configurations, and
    `26_cross_generator_probe.py --config config_cgan.yaml --config60 config_cgan_ablasi60k.yaml` (needs the probe
    classifier weights; inference only). `run_revisi5_artikel3.bat` runs these steps and Fig. 4.
-8. Figures: `22d_figure1_workflow.py` (Fig. 1),
+   Table 5 intervals: `27_probe_cluster_bootstrap.py --config config_cgan.yaml --config60
+   config_cgan_ablasi60k.yaml` (re-runs inference of the 12 saved probe classifiers and writes the per-image
+   predictions), or, without GPU, images or weights, `27b_probe_bootstrap_from_csv.py` on the released
+   `probe_per_image.csv` (same bootstrap, identical results). `run_revisi7_artikel3.bat` runs script 27 and Fig. 1.
+8. Figures: `22f_figure1_workflow_v2.py` (Fig. 1),
    `22c_figures_artikel3.py --config config_cgan.yaml --config60 config_cgan_ablasi60k.yaml --only fig2,fig3,figS1`
    (Figs. 2, 3 and 5; `figS1_fingerprint` is Fig. 5 of the manuscript) and
    `22e_figure4_v4.py --config config_cgan.yaml --config60 config_cgan_ablasi60k.yaml` (Fig. 4).

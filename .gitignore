@@ -1,4 +1,5 @@
 # rilis publik: data, bobot model, citra sintetis dan prediksi per citra tidak pernah masuk repositori
+# (satu-satunya pengecualian: prediksi probe per citra untuk Tabel 5, results/fingerprint_probe/cluster_bootstrap/)
 data/
 *_staging/
 work*/

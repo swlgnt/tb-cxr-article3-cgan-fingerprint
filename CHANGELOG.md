@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.2.2 (2026-12-03)
+
+- Table 5 (fingerprint probe): 95% intervals now from a bootstrap over images (B = 10,000; the three seed
+  predictions for an image resampled together, stratified by class) instead of a Wilson approximation; for
+  cGAN+W (60k), with one TB prediction among the real images, the ratio is a Clopper-Pearson lower bound.
+  New scripts `27_probe_cluster_bootstrap.py` (re-runs inference of the 12 saved probe classifiers) and
+  `27b_probe_bootstrap_from_csv.py` (recomputes the intervals from the released predictions, no GPU); results
+  in `results/fingerprint_probe/cluster_bootstrap/`, including the per-image probe predictions
+  (`probe_per_image.csv`) and the Table 5 caption.
+- The second inference run labeled one more real image as TB for cGAN-opt (60k), seed 43 (58 instead of 57;
+  GPU non-determinism at the decision boundary): real rate 0.017 instead of 0.016, ratio unchanged at 34.
+  `probe_summary.csv` is kept as produced; the manuscript uses the new files.
+- Fig. 1 updated (`22f_figure1_workflow_v2.py`): checkpoint criterion of the DCGAN (lowest FID against its
+  training images) and the extensions of the fingerprint probe in the box of added analyses; caption updated.
+- `run_revisi7_artikel3.bat` runs script 27 and Fig. 1.
+
 ## 1.2.1 (2026-12-01)
 
 - Title in README and `CITATION.cff` updated to the revised manuscript title.

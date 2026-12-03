@@ -1,0 +1,44 @@
+====================================================================================================
+TABEL 5 DENGAN BOOTSTRAP PER CITRA (Revisi 7)
+====================================================================================================
+
+B = 10000, berstrata per kelas; laju per citra = rata-rata 3 seed; IK 95% persentil.
+Batas Clopper-Pearson: citra asli yang dilabeli TB oleh >= 1 seed.
+
+cGAN+W  (seed per citra: 3)
+  sintetis Normal + non-TB: 0.724 [0.711, 0.737]
+  asli Normal + non-TB:     0.0243 [0.0197, 0.0289]  (111 prediksi TB dari 4560; 102 dari 1520 citra oleh >= 1 seed)
+  rasio: 29.8; batas bawah bootstrap 24.9; batas bawah Clopper-Pearson 9.0 (batas atas laju asli 0.0809)
+  aturan (>= 0,50 dan >= 5x): DIDUKUNG
+
+cGAN-opt  (seed per citra: 3)
+  sintetis Normal + non-TB: 0.597 [0.583, 0.610]
+  asli Normal + non-TB:     0.0090 [0.0061, 0.0121]  (41 prediksi TB dari 4560; 37 dari 1520 citra oleh >= 1 seed)
+  rasio: 66.4; batas bawah bootstrap 49.3; batas bawah Clopper-Pearson 17.9 (batas atas laju asli 0.0334)
+  aturan (>= 0,50 dan >= 5x): DIDUKUNG
+
+cGAN-opt (60k)  (seed per citra: 3)
+  sintetis Normal + non-TB: 0.564 [0.546, 0.581]
+  asli Normal + non-TB:     0.0167 [0.0132, 0.0206]  (76 prediksi TB dari 4560; 73 dari 1520 citra oleh >= 1 seed)
+  rasio: 33.8; batas bawah bootstrap 27.3; batas bawah Clopper-Pearson 9.4 (batas atas laju asli 0.0600)
+  aturan (>= 0,50 dan >= 5x): DIDUKUNG
+
+cGAN+W (60k)  (seed per citra: 3)
+  sintetis Normal + non-TB: 0.645 [0.630, 0.659]
+  asli Normal + non-TB:     0.0002 [0.0000, 0.0007]  (1 prediksi TB dari 4560; 1 dari 1520 citra oleh >= 1 seed)
+  rasio: 2939.7; batas bawah bootstrap 965.7; batas bawah Clopper-Pearson 176.1 (batas atas laju asli 0.0037)
+  aturan (>= 0,50 dan >= 5x): DIDUKUNG
+
+Cek titik estimasi terhadap probe_summary.csv (Tabel 5; kolom laju gabungan Normal + non-TB):
+  work 40k:
+   generator  synthetic_nonTBclasses_pred_TB  real_test_nonTBclasses_pred_TB
+    cgan_opt                          0.5967                          0.0090
+      cgan_w                          0.7243                          0.0243
+cgan_opt_60k                          0.5637                          0.0164
+  work 60k:
+   generator  synthetic_nonTBclasses_pred_TB  real_test_nonTBclasses_pred_TB
+      cgan_w                          0.6447                          0.0002
+cgan_opt_60k                          0.5637                          0.0167
+
+Dilewati:
+  (tidak ada)
