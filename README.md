@@ -2,7 +2,7 @@
 
 Code, data splits, per-generator results and manuscript figures for the study of the same title
 (Swalaganata, Astuti & Hendradi; manuscript in preparation for journal submission).
-Version 1.2.2 (2026-12-03); see `CHANGELOG.md`.
+Version 1.2.3 (2026-12-03); see `CHANGELOG.md`.
 
 The study trains five class-conditional GAN variants on one DCGAN backbone for three-class chest radiograph
 synthesis (Normal, non-TB abnormal, TB) on TBX11K, adding one loss term at a time (Wasserstein loss with
@@ -37,7 +37,7 @@ images for the probe (Table 5).
 | `results/synthetic_checks/` | Checks (a), (b), (cas) and (c) per generator, with the pre-specified decision |
 | `results/fingerprint_probe/` | Fingerprint probe, TB operating points, threshold-free TB metrics and TB sensitivity with validation thresholds (`tb_val_threshold*`), per run and summary |
 | `results/fingerprint_probe/cross_generator/` | Cross-generator probe: probe classifiers of each generator labeling synthetic Normal and non-TB abnormal images of every conditional generator |
-| `results/fingerprint_probe/cluster_bootstrap/` | Table 5 intervals from a bootstrap over images (`probe_cluster_ci.csv`, report, caption in `table5_caption.md`) and the per-image probe predictions they come from (`probe_per_image.csv`: TBX11K image ID or synthetic image name, probe classifier, seed, predicted TB yes/no). Predictions come from a second inference run; one real image of cGAN-opt (60k), seed 43, differs from `probe_summary.csv` (GPU non-determinism), so the manuscript uses these files |
+| `results/fingerprint_probe/cluster_bootstrap/` | Table 5 intervals from a bootstrap over images (`probe_cluster_ci.csv`, report, caption in `table5_caption.md`) and the per-image probe predictions they come from (`probe_per_image.csv`: TBX11K image ID or synthetic image name, probe classifier, seed, predicted TB yes/no). Predictions come from a second inference run, which for cGAN-opt (60k) differs from `probe_per_run.csv` by one image per seed (GPU non-determinism); Table 5 uses these files |
 | `results/fingerprint_features*/` | Check (c) broken down by feature set (intensity statistics, 16 × 16 and 32 × 32 thumbnails, border) |
 | `results/fingerprint_probe_ablation60k/` | Same for cGAN+W (60k) (`cgan_w` in these files is the 60,000-step model) |
 | `results/setup/` | Setup reports of the two work folders |

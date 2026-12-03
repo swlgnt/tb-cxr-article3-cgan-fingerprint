@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.3 (2026-12-03)
+
+- Correction to the 1.2.2 notes: for cGAN-opt (60k) the second inference run differed from the original probe run
+  by one image in each seed, not only in seed 43 (seed 42: 574 instead of 575 synthetic images labeled TB;
+  seed 43: 58 instead of 57 real images; seed 44: 561 instead of 560 synthetic images; GPU non-determinism at the
+  decision boundary). The pooled synthetic rate (0.564) and the ratio are unchanged; the real rate is 0.017
+  instead of 0.016. Table 5 and Supplementary Table S4 use the second run, Supplementary Tables S1 and S2 the
+  original run. The other three probed generators gave identical counts in both runs.
+- Table 5 caption (`results/fingerprint_probe/cluster_bootstrap/table5_caption.md`) updated to the revised
+  manuscript; README note on `cluster_bootstrap/` updated accordingly.
+- No change to code, results or figures.
+
 ## 1.2.2 (2026-12-03)
 
 - Table 5 (fingerprint probe): 95% intervals now from a bootstrap over images (B = 10,000; the three seed
